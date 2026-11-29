@@ -5,7 +5,7 @@ void Update(int Arr[], int iLength)
 {
 
     int iCnt =0;
-for(iCnt= 0; iCnt < iLength ; iCnt++)
+for(iCnt= 0; iCnt < iLength ; iCnt++) // remove if else in previous 
         {
         Arr[iCnt] = Arr[iCnt] % 2;   
         }
