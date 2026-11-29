@@ -30,8 +30,12 @@ int Minimum(int Arr[], int iLength)
 
 void MaxMin(int Arr[], int iLength)
 {
-int iMin = 0; iMax = 0;
-iMax = Maximum()
+int iMin = 0, iMax = 0;
+iMax = Maximum(Arr, iLength);
+iMin = Minimum(Arr, iLength);
+printf("Largest value is : %d\n",iMax);
+printf("smallest value is : %d\n", iMin);
+
 }
 
 int main()
@@ -57,14 +61,10 @@ int main()
         scanf("%d",&ptr[iCnt]);
 
     } 
-
-    iRet = Maximum(ptr,iSize);  // code reusability 
-printf("Largest value is : %d\n", iRet);
-
-    iRet = Minimum(ptr,iSize);
-printf("smallest value is : %d\n", iRet);
+    MaxMin(ptr,iSize);
 
     free(ptr);
 
     return EXIT_SUCCESS;
 }
+// time complexity is 2n
