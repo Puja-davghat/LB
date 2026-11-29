@@ -19,12 +19,13 @@ int main()
     
     int  iSize =0,iCnt =0;
     int iRet =0;
+    int *ptr = NULL;
     printf("Enter the Number Of Element : \n");
     scanf("%d",&iSize);
 
 
     ptr = (int *)malloc(iSize * sizeof(int));
-    if( NULL == ptr)// ISSUE resolved
+    if( NULL == ptr)
     {
         printf("Error : unable to allocate memory\n");
         return EXIT_FAILURE; 
@@ -36,11 +37,10 @@ int main()
         scanf("%d",&ptr[iCnt]);
 
     } 
-    iRet = Maximum(ptr,iSize)
+    iRet = Maximum(ptr,iSize);
 
-    printf("LArgest valu is :%d\n", iRet);
-    scanf("%d",&iSize);
-    
+  printf("Largest value is : %d\n", iRet);
+
     free(ptr);
 
     return EXIT_SUCCESS;
