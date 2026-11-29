@@ -1,14 +1,18 @@
 #include<stdio.h> // string 
 #include<stdlib.h>
+#include<string.h>
 
-    void Display(char *str)
+    void ReverseDisplay(char *str)
 {
-    // Fixed: Changed '=' to '!=' so it checks for the end of the string
-    while(*str != '\0')
-    {
-        printf("%c\n", *str);
-        str++;
-    }
+    int iLength = 0;
+    int iCnt = 0;
+
+    iLength = strlen(str);
+
+   for(iCnt = iLength-1; iCnt >= 0; iCnt--)
+   {
+    printf("%c\n",str[iCnt]);
+   } 
 }
 
 int main ()
@@ -17,9 +21,9 @@ int main ()
 char Arr[50] = {'\0'};
 
 printf("Enter String :\n");
-scanf("%[^'\n']s", Arr); // regural expression [^'\n']s 
+scanf("%[^'\n']s", Arr);  
 
-Display(Arr);
+ReverseDisplay(Arr);
 
 
 
