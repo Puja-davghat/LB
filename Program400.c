@@ -9,10 +9,15 @@
 
     iLength = strlen(str);
 
-   for(iCnt = iLength-1; iCnt >= 0; iCnt--)
+    str =str +(iLength -1);
+   while (iLength !=0)
    {
-    printf("%c\n",str[iCnt]);
-   } 
+    printf(*str) ;
+    str--;
+    iLength--;
+
+   }
+   
 }
 
 int main ()
