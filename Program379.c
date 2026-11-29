@@ -5,9 +5,9 @@ int Maximum(int Arr[], int iLength)
 {
     int iCnt =0 , iMax =0;
 
-    iMax = Arr[0]; 
+    iMax = Arr[0]; // industrial change if setece is releted of loop so keep in inside
 
-    for(iCnt=0 ;iCnt< iLength ; iCnt++)
+    for(iCnt=0;iCnt< iLength ; iCnt++)
     {
         if(Arr[iCnt]> iMax)
         {
