@@ -1,12 +1,11 @@
 #include<stdio.h>
-#include<stdlib.h>// in 
+#include<stdlib.h>// using pointert reverse
 
 void Reverse(int Arr[], int iLength)
 {
     int iStart =0, iEnd = 0, iTemp = 0;
 
-    iStart =0;
-    iEnd = iLength-1;
+    Start = Arr
     while(iStart <= iEnd)
     {
         iTemp = Arr[iStart];
@@ -14,12 +13,11 @@ void Reverse(int Arr[], int iLength)
         Arr[iEnd] = iTemp;
 
         iStart++;
-    iEnd--;
+        iEnd--;
 
     }
-    
-    
 }
+
 int main()
 {
     
@@ -31,7 +29,7 @@ int main()
 
 
     ptr = (int *)malloc(iSize * sizeof(int));
-    if( NULL == ptr)// ISSUE resolved
+    if( NULL == ptr)
     {
         printf("Error : unable to allocate memory\n");
         return EXIT_FAILURE; 
@@ -54,4 +52,4 @@ for(iCnt = 0; iCnt <iSize; iCnt ++)
 
     return EXIT_SUCCESS;
 }
-// time complexity N
+// time complexity N/2
