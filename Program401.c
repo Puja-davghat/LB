@@ -1,3 +1,5 @@
+
+
 #include<stdio.h> // string 
 #include<stdlib.h>
 #include<string.h>
@@ -9,10 +11,15 @@
 
     iLength = strlen(str);
 
-   for(iCnt = iLength-1; iCnt >= 0; iCnt--)
+    str =str +(iLength -1);
+   while (iLength !=0)
    {
-    printf("%c\n",str[iCnt]);
-   } 
+   printf("%c\n",*str) ;
+    str--;
+    iLength--;
+
+   }
+   
 }
 
 int main ()
