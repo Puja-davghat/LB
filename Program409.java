@@ -18,7 +18,8 @@ class Program407
        
         System.out.println(aobj.get(2)); // display index 2 
 
-         aobj.remove(51); // detele data 51 
+         aobj.remove(2); // detele indexof 2 data
+         
         System.out.println(aobj);
     }
 }
