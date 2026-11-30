@@ -1,7 +1,16 @@
+import java.util.*;
 class Program406
 {
     public static void main(String[] A)
     {
-        
+        ArrayList <Integer> aobj = new ArrayList<Integer>();
+
+        aobj.add(11);
+        aobj.add(21);
+        aobj.add(31);
+        aobj.add(51);
+        aobj.add(21);
+System.out.println(aobj);
+
     }
 }
