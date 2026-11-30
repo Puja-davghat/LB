@@ -11,11 +11,11 @@ class Program407
         aobj.add(51);
         aobj.add(61);
 
-        System.out.println(aobj);
-        System.out.println(aobj.size()); // display size
-
-        System.out.println(aobj.contains(151));
-    
-        System.out.println(aobj.get(2)); // display index 2 
+        
+        for(int iCnt = 0; iCnt < aobj.size(); iCnt++)
+        {
+            System.out.println(aobj.get(iCnt));
+            
+        }
     }
 }
