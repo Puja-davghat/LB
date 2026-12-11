@@ -1,0 +1,2373 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\ifLuaTeX
+  \usepackage{luacolor}
+  \usepackage[soul]{lua-ul}
+\else
+  \usepackage{soul}
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{quote}
+\includegraphics[width=5.89441in,height=0.89437in]{./media/image1.jpeg}
+
+\textbf{A SEMINAR REPORT ON}
+\end{quote}
+
+\section{`` EDGE AI FOR REAL-TIME INDUSTRIAL DEFECT DETECTION
+''}\label{edge-ai-for-real-time-industrial-defect-detection}
+
+\begin{quote}
+\emph{Submitted to}
+
+\emph{Savitribai Phule Pune University, Pune}
+
+\emph{In partial fulfilment of the requirements for the award of the
+degree of}
+
+\textbf{Bachelor of Engineering (Computer Engineering)}
+\end{quote}
+
+\emph{\textbf{Submitted By:}}
+
+\begin{quote}
+\textbf{Student Name: -}Puja Anil Davghat
+
+\textbf{Roll No :-} 13144
+
+\textbf{Exam Seat No :-}
+\end{quote}
+
+Department of Computer Engineering
+
+\begin{quote}
+Dr. D. Y. Patil College of Engineering and Innovation Varale, Talegaon,
+Pune - 410507 \textbf{Savitribai Phule Pune University}
+
+Academic Year: 2026-2027 (Sem-V)
+
+\includegraphics[width=5.89075in,height=0.89437in]{./media/image1.jpeg}
+\end{quote}
+
+\subsubsection{CERTIFICATE}\label{certificate}
+
+\begin{quote}
+This is to certify that the seminar report entitled \textbf{`` EDGE AI
+FOR REAL-TIME INDUSTRIAL DEFECT DETECTION ''} submitted by Ms. Puja Anil
+Davghat , Third Year Computer Engineering, Roll No: 13144, Div: A1, is a
+bonafide student of this institute. The seminar work has been carried
+out under the supervision of Prof. Shubhangi Kshirsagar and is approved
+for partial fulfilment of the requirements for the award of the degree
+of Bachelor of Engineering (Computer Engineering) of Savitribai Phule
+Pune University for the academic year 2026-2027.
+
+\textbf{Prof. Shubhangi Kshirsagar}
+
+(Seminar Guide) DYPCOEI, Varale
+
+\textbf{Prof. Anita Shinkar} (Seminar Coordinator) DYPCOEI, Varale
+
+(External Examiner)
+
+\textbf{Dr. Alpana Adsul} (HOD Computer Engg) DYPCOEI, Varale
+
+\textbf{Dr. Suresh Mali} (Principal) DYPCOEI, Varale
+
+\textbf{Place: Talegaon, Pune Date: / /2026}
+\end{quote}
+
+\subsubsection{DECLARATION}\label{declaration}
+
+\begin{quote}
+I declare that this Seminar report entitled \textbf{``EDGE AI FOR
+REAL-TIME INDUSTRIAL DEFECT DETEC-TION ''} is my own academic work
+conducted under the guidance of \textbf{Prof. Shubhangi Kshirsagar} from
+the Department of Computer Engineering, Dr. D. Y. Patil College of
+Engineering and Innovation, Varale, Talegaon, Pune.
+
+To the best of my knowledge and belief, I declare that:
+\end{quote}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  The seminar report does not contain any work previously submitted for
+  the award of any degree, diploma, or associateship in this or any
+  other university.
+\item
+  The percentage of plagiarism is within the permissible university
+  norms (Max 12--20\% as per Savitribai Phule Pune University
+  guidelines).
+\item
+  AI-oriented content is verified to be under 10\% in accordance with
+  institutional academic integrity mandates.
+\item
+  \protect\phantomsection\label{_bookmark0}{}All sources of literature,
+  theoretical frameworks, data standards, and comparative findings have
+  been duly cited and acknowledged via standard IEEE referencing.
+\end{enumerate}
+
+\begin{quote}
+\textbf{Puja Anil Davghat}
+
+(Roll No: 13144, Div: A1)
+
+Student, Department of Computer Engg.
+\end{quote}
+
+\textbf{Prof. Shubhangi Kshirsagar}
+
+(Seminar Guide) Department of Computer Engg.
+
+\section{ABSTRACT}\label{abstract}
+
+\begin{quote}
+Industrial manufacturing systems require continuous inspection of
+products to identify defects such as scratches, cracks, dents, missing
+components, incorrect assembly, contamination, dimensional
+irregularities, and surface abnormalities. Conventional inspection
+methods depend heavily on manual visual inspection or centralized
+machine-vision systems. Although manual inspection is simple to
+implement, it can be affected by fatigue, inconsistency, human error,
+and limited inspection speed. Centralized artificial intelligence
+systems can provide improved automation, but transferring every image or
+video frame to a remote server introduces communication latency, network
+dependency, bandwidth requirements, and potential data-security
+concerns.
+
+\textbf{Edge Artificial Intelligence (Edge AI)} provides an alternative
+approach by executing artificial intelligence inference close to the
+location where data is generated. In an industrial defect-detection
+system, cameras can continuously capture images of products, while an
+edge computing device processes the images locally using a trained
+deep-learning model. The system can identify defective products in near
+real time and generate an alert or control signal without depending on
+continuous cloud communication.
+
+This seminar presents the concept, architecture, technologies, methods,
+advantages, limitations, and appli-cations of \textbf{Edge AI for
+Real-Time Industrial Defect Detection}. The report discusses the
+fundamentals of Artificial Intelligence, Machine Learning, Deep
+Learning, Computer Vision, Edge Computing, and Edge AI. It further
+explains the use of convolutional neural networks, object detection,
+image classification, anomaly detection, segmentation, and lightweight
+models for industrial inspection.
+
+The report also studies real-time detection approaches such as the YOLO
+family of object-detection models and lightweight architectures such as
+MobileNet. Model optimization techniques including image resizing,
+pruning, quantization, knowledge distillation, model conversion, and
+hardware acceleration are discussed. Deployment options involving NVIDIA
+Jetson platforms, Intel-based edge systems, Google Coral Edge TPU,
+ONNX-based runtimes, OpenVINO, TensorRT, and LiteRT/TFLite are
+considered.
+
+\textbf{Keywords:} Edge AI, Artificial Intelligence, Computer Vision,
+Industrial Inspection, Defect Detection, Deep Learning, YOLO, CNN, Edge
+Computing, Anomaly Detection, Real-Time Inference, Machine Vision.
+\end{quote}
+
+\section{ACKNOWLEDGEMENT}\label{acknowledgement}
+
+\begin{quote}
+I express my deepest gratitude and sincere appreciation to my esteemed
+seminar guide, \textbf{Prof. Shubhangi Kshirsagar}, Department of
+Computer Engineering, Dr. D. Y. Patil College of Engineering and
+Innovation, Varale, Talegaon, for his invaluable guidance, constructive
+critique, and constant encouragement throughout the formulation and
+execution of this seminar report. Her comprehensive technical insights
+into artificial intelligence, machine learning, and secure systems
+substantially broadened my academic perspective and elevated the overall
+rigor of this research.
+
+I convey my profound gratitude to \textbf{Dr. Alpana Adsul}, Head of the
+Department of Computer Engineering, and \textbf{Prof. Anita Shinkar},
+Seminar Coordinator, for providing exemplary academic infrastructure,
+state-of-the-art laboratory access, and an inspiring institutional
+environment conducive to advanced technical investigation. I am equally
+grateful to \textbf{Dr. Suresh Mali}, Principal of DYPCOEI, for his
+visionary leadership and continuous institutional support.
+
+I also extend my heartfelt thanks to all faculty members, technical
+laboratory assistants, and library staff of the Computer Engineering
+Department for their unstinted cooperation and timely assistance in
+securing critical research literature and IEEE repositories. My sincere
+acknowledgment extends to my peers and colleagues for their
+intellectually stimulating discussions, collaborative exchanges, and
+critical perspectives on modern medical AI, explainability, and
+algorithmic governance.
+
+Lastly, I owe an eternal debt of gratitude to my parents and family
+members for their boundless love, patient understanding, moral
+encouragement, and sacrifices throughout my educational pursuits.
+
+\textbf{Puja Anil Davghat (Roll No: 13144, Div: A1)}
+\end{quote}
+
+\textbf{Third Year Computer Engineering}
+
+\subsubsection{TABLE OF CONTENTS}\label{table-of-contents}
+
+\begin{quote}
+\textbf{\hyperref[_bookmark0]{Abstract} i}
+\end{quote}
+
+\hyperref[_bookmark0]{Acknowledgement} ii
+
+\hyperref[_bookmark0]{List of Figures} v
+
+\hyperref[_bookmark0]{List of Tables} v
+
+\hyperref[_bookmark0]{Nomenclature \& Abbreviations} vi
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \hyperref[chapter-1-introduction]{INTRODUCTION} 1
+
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \item
+    \hyperref[_bookmark2]{Industrial Quality Inspection} 1
+  \item
+    \hyperref[_bookmark3]{Need for Automated Defect Detection} 2
+  \item
+    \hyperref[_bookmark4]{Artificial Intelligence in Manufacturing} 2
+  \item
+    \hyperref[_bookmark5]{Edge Computing} 2
+  \item
+    \hyperref[_bookmark6]{Edge Artificial Intelligence} 3
+  \item
+    \hyperref[_bookmark8]{Problem Statement} 3
+  \item
+    \hyperref[_bookmark9]{Objectives} 3
+  \item
+    \hyperref[_bookmark10]{Scope} 4
+  \item
+    \hyperref[_bookmark11]{Organization of the Report} 4
+  \end{enumerate}
+\item
+  \hyperref[chapter-2]{LITERATURE REVIEW} 5
+
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \item
+    \hyperref[introduction]{Introduction} 5
+  \item
+    \hyperref[_bookmark14]{Traditional Machine Vision for Defect
+    Detection} 5
+  \item
+    \hyperref[_bookmark15]{Deep Learning for Industrial Defect
+    Detection} 5
+  \item
+    \hyperref[_bookmark17]{YOLO-Based Detection} 6
+  \item
+    \hyperref[_bookmark18]{Proposed Architecture Based on Literature
+    Review} 6
+  \item
+    \hyperref[_bookmark19]{Lightweight Neural Networks and Edge AI} 7
+  \item
+    \hyperref[_bookmark21]{Research Gap} 8
+  \end{enumerate}
+\item
+  \hyperref[chapter-3]{SYSTEM ARCHITECTURE AND CORE TECHNOLOGIES} 9
+
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \item
+    \hyperref[introduction-1]{Introduction} 9
+  \item
+    \hyperref[_bookmark24]{System Architecture} 9
+
+    \begin{enumerate}
+    \def\labelenumiii{\arabic{enumiii}.}
+    \item
+      \hyperref[chapter-3]{Image Acquisition} 10
+    \item
+      \hyperref[_bookmark26]{Image Preprocessing} 10
+    \item
+      \hyperref[ai-based-defect-detection]{AI-Based Defect Detection} 10
+    \item
+      \hyperref[_bookmark29]{Decision Making} 10
+    \item
+      \hyperref[_bookmark30]{Production Control} 11
+    \end{enumerate}
+  \item
+    \hyperref[_bookmark31]{Core Technologies} 11
+
+    \begin{enumerate}
+    \def\labelenumiii{\arabic{enumiii}.}
+    \item
+      \hyperref[_bookmark32]{Computer Vision} 11
+    \item
+      \hyperref[_bookmark33]{Deep Learning} 11
+    \item
+      \hyperref[_bookmark34]{Convolutional Neural Network} 11
+    \item
+      \hyperref[_bookmark35]{YOLO Object Detection} 11
+    \item
+      \hyperref[_bookmark37]{Edge Computing} 12
+    \end{enumerate}
+  \item
+    \hyperref[_bookmark38]{Software and Hardware Technologies} 12
+  \item
+    \hyperref[working-principle]{Working Principle} 12
+  \end{enumerate}
+\item
+  \hyperref[chapter-4]{CRITICAL CHALLENGES AND DEPLOYMENT BOTTLENECKS}
+  13
+
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \item
+    \hyperref[industrial-inspection]{Industrial Inspection} 13
+  \item
+    \hyperref[_bookmark43]{Types of Industrial Defects} 13
+  \item
+    \hyperref[surface-defects]{Surface Defects} 13
+  \item
+    \hyperref[_bookmark46]{Assembly Defects} 14
+  \item
+    \hyperref[_bookmark47]{Dimensional Defects} 14
+  \item
+    \hyperref[_bookmark48]{Missing-Component Defects} 14
+  \item
+    \hyperref[_bookmark49]{Logical Anomalies} 14
+  \item
+    \hyperref[_bookmark50]{Image Acquisition} 14
+  \item
+    \hyperref[_bookmark51]{Illumination} 14
+  \end{enumerate}
+\item
+  \hyperref[chapter-5]{PERFORMANCE BENCHMARKING AND CASE STUDIES} 15
+
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \item
+    \hyperref[proposed-system]{Proposed System} 15
+  \item
+    \hyperref[_bookmark54]{System Objectives} 15
+  \item
+    \hyperref[_bookmark55]{System Architecture} 15
+  \item
+    \hyperref[chapter-5]{Hardware Components} 16
+  \item
+    \hyperref[_bookmark58]{Software Components} 16
+  \item
+    \hyperref[_bookmark59]{Image Acquisition Module} 16
+  \item
+    \hyperref[_bookmark60]{Preprocessing Module} 16
+  \item
+    \hyperref[hardware-components]{AI Inference Module} 17
+  \item
+    \hyperref[_bookmark62]{Decision Module} 17
+  \item
+    \hyperref[_bookmark63]{Alert and Visualization Module} 17
+  \item
+    \hyperref[_bookmark64]{Data Flow} 17
+  \end{enumerate}
+\item
+  \hyperref[chapter-6]{FUTURE TRENDS AND RESEARCH DIRECTIONS} 18
+
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \item
+    \hyperref[introduction-2]{Introduction} 18
+  \item
+    \hyperref[_bookmark68]{Advanced Edge AI Hardware} 18
+  \item
+    \hyperref[_bookmark69]{Lightweight and Efficient AI Models} 18
+  \item
+    \hyperref[_bookmark70]{Improved Small-Defect Detection} 18
+  \item
+    \hyperref[_bookmark71]{Few-Shot and Zero-Shot Defect Detection} 18
+  \item
+    \hyperref[_bookmark72]{Explainable AI for Industrial Inspection} 18
+  \item
+    \hyperref[_bookmark73]{Federated and Privacy-Preserving Learning} 19
+  \item
+    \hyperref[_bookmark74]{Continuous and Adaptive Learning} 19
+  \item
+    \hyperref[_bookmark75]{Multi-Modal Industrial Inspection} 19
+  \item
+    \hyperref[_bookmark76]{Integration with Robotics and Industry 4.0}
+    19
+  \item
+    \hyperref[_bookmark77]{Digital Twins and Intelligent Manufacturing}
+    19
+  \item
+    \hyperref[_bookmark78]{Real-Time Edge-to-Cloud Collaboration} 19
+  \end{enumerate}
+\item
+  \hyperref[chapter-7-conclusion]{CONCLUSION} 20
+\end{enumerate}
+
+\begin{quote}
+\hyperref[chapter-7-conclusion]{REFERENCES} 21
+\end{quote}
+
+\hyperref[chapter-7-conclusion]{APPENDIX A IMPLEMENTATION CODE FOR
+POST-HOC INTERPRETABILITY (Grad-CAM)} 22
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \hyperref[import-required-libraries]{Import Required Libraries} 22
+\item
+  \hyperref[_bookmark81]{Load the Pre-Trained Model} 22
+\item
+  \hyperref[_bookmark82]{Image Preprocessing} 22
+\item
+  \hyperref[_bookmark83]{Grad-CAM Implementation} 22
+\end{enumerate}
+
+\hyperref[_bookmark84]{APPENDIX B CODE IMPLEMENTATION FOR EDGE AI-BASED
+INDUSTRIAL DEFECT} \hyperref[_bookmark84]{DETECTION} 24
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \hyperref[required-libraries]{Required Libraries} 24
+\item
+  \hyperref[_bookmark86]{Load the Trained YOLO Model} 24
+\item
+  \hyperref[_bookmark87]{Image-Based Defect Detection} 24
+\item
+  \hyperref[_bookmark88]{Real-Time Camera Detection} 24
+\end{enumerate}
+
+\hyperref[_bookmark89]{APPENDIX C PLAGIARISM AND AI VERIFICATION RECORD}
+26
+
+\subsubsection{LIST OF FIGURES}\label{list-of-figures}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1126}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.8375}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.0335}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\hyperref[_bookmark25]{Figure 3.1:}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\begin{quote}
+\hyperref[_bookmark25]{Overall System Architecture of the Proposed Edge
+AI-Based Industrial Defect Detection}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+& \hyperref[_bookmark25]{System} . . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . &
+\begin{minipage}[t]{\linewidth}\centering
+\begin{quote}
+9
+\end{quote}
+\end{minipage} \\
+\hyperref[_bookmark27]{Figure 3.2:} & \hyperref[_bookmark27]{Image
+Acquisition and Preprocessing Pipeline} . . . . . . . . . . . . . . . .
+. . . . . . . . . . . & 10 \\
+\hyperref[_bookmark36]{Figure 3.3:} & \hyperref[_bookmark36]{YOLO-Based
+Real-Time Industrial Defect Detection Architecture} . . . . . . . . . .
+. . . . . & 11 \\
+\hyperref[_bookmark44]{Figure 4.1:} & \hyperref[_bookmark44]{Types of
+Industrial Defects in Automated Inspection} . . . . . . . . . . . . . .
+. . . . . . . . . & 13 \\
+\hyperref[_bookmark56]{Figure 5.1:} & \hyperref[_bookmark56]{Proposed
+Edge AI-Based Real-Time Industrial Defect Detection System Architecture}
+. . . . & 15 \\
+\hyperref[_bookmark61]{Figure 5.2:} & \hyperref[_bookmark61]{Image
+Acquisition and Preprocessing Pipeline for Edge AI Inspection} . . . . .
+. . . . . . . . & 16 \\
+\hyperref[_bookmark65]{Figure 5.3:} & \hyperref[_bookmark65]{Data Flow
+of the Proposed Edge AI Industrial Defect Detection System} . . . . . .
+. . . . . . & 17 \\
+\end{longtable}
+}
+
+\subsubsection{LIST OF TABLES}\label{list-of-tables}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1031}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.8465}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.0332}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\hyperref[_bookmark7]{Table 1.1:}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\hyperref[_bookmark7]{Components of an Edge AI-Based Industrial Defect
+Detection System} . . . . . . . . . . . . .
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\begin{quote}
+3
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\hyperref[_bookmark16]{Table 2.1:} & \hyperref[_bookmark16]{Comparison
+of Traditional Machine Vision and Deep Learning} . . . . . . . . . . . .
+. . . . . & \begin{minipage}[t]{\linewidth}\centering
+\begin{quote}
+6
+\end{quote}
+\end{minipage} \\
+\hyperref[_bookmark20]{Table 2.2:} & \hyperref[_bookmark20]{Comparison
+of Lightweight Neural Network Architectures} . . . . . . . . . . . . . .
+. . . . . . & \begin{minipage}[t]{\linewidth}\centering
+\begin{quote}
+8
+\end{quote}
+\end{minipage} \\
+\hyperref[_bookmark39]{Table 3.1:} & \hyperref[_bookmark39]{Components
+of an Edge AI-Based Industrial Defect Detection System} . . . . . . . .
+. . . . . & 12 \\
+\end{longtable}
+}
+
+\subsubsection{NOMENCLATURE \&
+ABBREVIATIONS}\label{nomenclature-abbreviations}
+
+\begin{quote}
+\textbf{Abbreviation Full Form}
+
+\textbf{AI} Artificial Intelligence
+
+\textbf{AGV} Automated Guided Vehicle
+
+\textbf{API} Application Programming Interface
+
+\textbf{CPU} Central Processing Unit
+
+\textbf{CV} Computer Vision
+
+\textbf{CUDA} Compute Unified Device Architecture
+
+\textbf{Edge AI} Edge Artificial Intelligence
+
+\textbf{FPS} Frames Per Second
+
+\textbf{FN} False Negative
+
+\textbf{GPU} Graphics Processing Unit
+
+\textbf{GUI} Graphical User Interface
+
+\textbf{IIoT} Industrial Internet of Things
+
+\textbf{IoU} Intersection over Union
+
+\textbf{mAP} Mean Average Precision
+
+\textbf{ML} Machine Learning
+
+\textbf{NPU} Neural Processing Unit
+
+\textbf{ONNX} Open Neural Network Exchange
+
+\textbf{OpenCV} Open Source Computer Vision Library
+
+\textbf{RAM} Random Access Memory
+
+\textbf{RGB} Red, Green, Blue
+
+\textbf{SDK} Software Development Kit
+
+\textbf{TN} True Negative
+
+\textbf{TP} True Positive
+
+\textbf{TPU} Tensor Processing Unit
+
+\textbf{YOLO} You Only Look Once
+\end{quote}
+
+\section{CHAPTER 1 INTRODUCTION}\label{chapter-1-introduction}
+
+\begin{quote}
+The manufacturing industry is undergoing rapid transformation due to the
+adoption of Artificial Intelligence (AI), Machine Learning (ML),
+Computer Vision, Industrial Internet of Things (IIoT), robotics, and
+edge computing. Quality inspection is one of the most important
+activities in a manufacturing environment because the quality of the
+final product directly affects customer satisfaction, production
+efficiency, safety, and operational cost.
+
+Traditionally, industrial quality inspection has been performed manually
+by trained workers or through conven-tional machine-vision systems. In
+manual inspection, an operator visually examines products and identifies
+defects. Although human inspection can be effective for many
+applications, it becomes challenging when products are manufactured at
+high speed or when defects are very small. Repetitive inspection can
+also result in variations between inspections.
+
+Computer vision provides an automated approach to inspection. Cameras
+can capture images of products and image-processing algorithms can
+identify visual abnormalities. Traditional computer-vision systems
+commonly use techniques such as thresholding, edge detection, filtering,
+morphology, template matching, and manually designed features.
+
+The development of Deep Learning has significantly changed computer
+vision. Deep neural networks can automatically learn useful visual
+representations from training data. Object-detection architectures can
+identify both the type and location of defects, while classification
+models can determine whether a product belongs to a
+\protect\phantomsection\label{_bookmark2}{}normal or defective category.
+\end{quote}
+
+\paragraph{Industrial Quality
+Inspection}\label{industrial-quality-inspection}
+
+\begin{quote}
+Industrial quality inspection is the process of examining manufactured
+products and determining whether they satisfy predefined quality
+requirements.
+
+Inspection may be performed at several stages: Raw-material inspection.
+
+In-process inspection. Assembly inspection. Final-product inspection.
+Packaging inspection.
+
+Depending on the product, inspection may include: Surface condition.
+
+Shape. Colour. Dimensions.
+
+Component presence. Component position. Assembly correctness. Packaging
+condition. Label correctness.
+
+\protect\phantomsection\label{_bookmark3}{}An automated vision system
+can continuously inspect products as they move through a production
+line.
+\end{quote}
+
+\paragraph{Need for Automated Defect
+Detection}\label{need-for-automated-defect-detection}
+
+\begin{quote}
+Manufacturing plants may produce hundreds or thousands of products per
+hour. Inspecting every product manually can be difficult.
+
+The major problems associated with manual inspection include: Human
+fatigue.
+
+Repetitive work.
+
+Variations in judgement.
+
+Difficulty detecting very small defects. Limited inspection speed.
+
+\protect\phantomsection\label{_bookmark4}{}An automated defect-detection
+system can process images according to predefined criteria.
+\end{quote}
+
+\paragraph{Artificial Intelligence in
+Manufacturing}\label{artificial-intelligence-in-manufacturing}
+
+\begin{quote}
+Artificial Intelligence is increasingly used in manufacturing for:
+Predictive maintenance.
+
+Quality inspection. Process optimization. Production scheduling. Robot
+control.
+
+Fault diagnosis. Demand forecasting.
+
+\protect\phantomsection\label{_bookmark5}{}AI-based visual inspection is
+particularly useful because many manufacturing defects have visual
+characteristics.
+\end{quote}
+
+\paragraph{Edge Computing}\label{edge-computing}
+
+\begin{quote}
+Edge computing refers to performing computation closer to the location
+where data is generated. A traditional cloud architecture may follow:
+
+An edge architecture can follow:
+
+\textbf{Camera} \emph{→} \textbf{Edge Device} \emph{→} \textbf{AI
+Processing} \emph{→} \textbf{Result}
+
+\protect\phantomsection\label{_bookmark6}{}The edge device may contain a
+CPU, GPU, NPU, or other AI accelerator.
+\end{quote}
+
+\paragraph{Edge Artificial
+Intelligence}\label{edge-artificial-intelligence}
+
+\begin{quote}
+Edge AI refers to running AI algorithms on or near edge devices.
+
+For industrial defect detection, an Edge AI system can be represented
+as:
+
+\textbf{Industrial Camera} \emph{→} \textbf{Preprocessing} \emph{→}
+\textbf{AI Model} \emph{→} \textbf{Decision} \emph{→} \textbf{Action}
+\end{quote}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2230}}
+  >{\centering\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5069}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\protect\phantomsection\label{_bookmark7}{}\textbf{Component}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Function}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Industrial Camera} & Captures images of products on the
+production line. \\
+\textbf{Image Preprocessing} & Improves image quality and prepares
+images for AI analysis. \\
+\textbf{AI Model} & Detects, classifies, or identifies defects in the
+captured
+
+images. \\
+\textbf{Edge Computing}
+
+\textbf{Device} & Runs the AI model locally and processes images with
+low
+
+latency. \\
+\textbf{Decision Module} & Determines whether the inspected product is
+defective or
+
+acceptable. \\
+\textbf{Output/Display} & Displays inspection results to the
+operator. \\
+\textbf{PLC/Control System} & Can receive the inspection result and
+control industrial
+
+equipment or reject defective products. \\
+\end{longtable}
+}
+
+\begin{quote}
+\emph{\textbf{Table 1.1} Components of an Edge AI-Based Industrial
+Defect Detection System}
+
+\protect\phantomsection\label{_bookmark8}{}The output can be displayed
+to an operator or sent to a PLC or other industrial control system.
+\end{quote}
+
+\paragraph{Problem Statement}\label{problem-statement}
+
+\begin{quote}
+The problem addressed in this seminar is to study and develop a
+conceptual architecture for using Edge AI and computer vision to detect
+industrial product defects in near real time.
+
+The system should process camera images locally, identify defective
+products, provide inspection results, and
+\protect\phantomsection\label{_bookmark9}{}minimize dependence on
+continuous cloud connectivity.
+\end{quote}
+
+\paragraph{Objectives}\label{objectives}
+
+\begin{quote}
+The objectives of this seminar are:
+
+To study Edge Artificial Intelligence.
+
+To understand industrial defect detection. To study computer vision
+techniques.
+
+To study CNN-based deep-learning methods. To study real-time
+object-detection models.
+
+\protect\phantomsection\label{_bookmark10}{}To study lightweight AI
+models for edge devices.
+\end{quote}
+
+\paragraph{Scope}\label{scope}
+
+\begin{quote}
+The scope of the seminar includes: Industrial image acquisition.
+Computer vision.
+
+Deep learning. Object detection. Image classification. Anomaly
+detection.
+
+The system can potentially be applied to PCB inspection, metal-surface
+inspection, automotive components,
+\protect\phantomsection\label{_bookmark11}{}textile inspection,
+packaging inspection, and other manufacturing applications.
+\end{quote}
+
+\paragraph{Organization of the Report}\label{organization-of-the-report}
+
+\begin{quote}
+The report is organized into ten chapters.
+
+\textbf{Chapter 1} introduces industrial inspection, AI and Edge AI.
+
+\textbf{Chapter 2} presents the literature survey.
+
+\textbf{Chapter 3} explains the fundamentals of AI, machine learning,
+deep learning, computer vision and edge computing.
+
+\textbf{Chapter 4} discusses industrial defects and image-data
+preparation. \textbf{Chapter 5} presents the proposed Edge AI-based
+defect-detection system. \textbf{Chapter 6} discusses hardware, software
+and implementation technologies. \textbf{Chapter 7} presents performance
+metrics and experimental methodology. \textbf{Chapter 8} discusses
+applications, advantages, limitations and challenges. \textbf{Chapter 9}
+describes future scope.
+
+\textbf{Chapter 10} presents the conclusion.
+\end{quote}
+
+\section{CHAPTER 2}\label{chapter-2}
+
+\subsection{LITERATURE REVIEW}\label{literature-review}
+
+\paragraph{Introduction}\label{introduction}
+
+\begin{quote}
+Industrial manufacturing requires continuous inspection of products to
+identify defects such as scratches, cracks, dents, incorrect assembly,
+missing components, surface irregularities, and dimensional errors.
+Traditionally, quality inspection has been performed manually or with
+rule-based machine-vision systems. Although these approaches can be
+effective in controlled environments, they may become difficult to
+maintain when product appearance, illumination, orientation, or defect
+characteristics change.
+
+Recent developments in Artificial Intelligence (AI), Machine Learning
+(ML), Deep Learning (DL), and Computer Vision (CV) have introduced more
+flexible approaches for automated industrial inspection. Deep-learning
+models can learn useful visual features directly from images and can
+therefore detect complex defect patterns that may be difficult to
+describe using manually designed rules. Convolutional Neural Networks
+(CNNs) and object-detection models such as YOLO have been widely
+considered for image-based inspection applications.
+
+However, industrial inspection is often a real-time application. The
+system must process images quickly and produce a decision while the
+product is still moving through the production line. Sending every image
+to a remote cloud server can introduce network delay, communication
+dependency, and additional data-transfer requirements. \textbf{Edge AI}
+addresses this issue by performing AI inference close to the location
+where the data is generated. This allows industrial cameras and edge
+computing devices to work together for faster local
+\protect\phantomsection\label{_bookmark14}{}inspection.
+\end{quote}
+
+\paragraph{Traditional Machine Vision for Defect
+Detection}\label{traditional-machine-vision-for-defect-detection}
+
+\begin{quote}
+Traditional machine-vision systems generally consist of an industrial
+camera, controlled illumination, image-processing algorithms, and a
+decision mechanism. The captured image is processed using predefined
+rules to identify differences between a normal product and a defective
+product.
+
+The common processing sequence includes image acquisition,
+preprocessing, segmentation, feature extraction, and classification.
+Image preprocessing may include resizing, noise removal, contrast
+enhancement, grayscale conversion, and normalization. Segmentation
+separates the relevant region of the product from the background.
+Feature extraction can involve edges, contours, texture, shape,
+intensity, or geometric measurements.
+
+Thresholding is one of the simplest techniques used in traditional
+inspection. Pixels are classified according to their intensity values.
+Edge-detection methods can identify boundaries and discontinuities,
+while morphological
+\protect\phantomsection\label{_bookmark15}{}operations such as erosion,
+dilation, opening, and closing can improve the detected regions.
+\end{quote}
+
+\paragraph{Deep Learning for Industrial Defect
+Detection}\label{deep-learning-for-industrial-defect-detection}
+
+\begin{quote}
+Deep learning has significantly changed automated visual inspection.
+Unlike traditional methods, deep-learning models can learn hierarchical
+features directly from training images. Lower layers can learn simple
+visual patterns such as edges and textures, while deeper layers can
+learn more complex shapes and defect characteristics.
+\end{quote}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2127}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2650}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2653}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\protect\phantomsection\label{_bookmark16}{}\textbf{Feature}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Traditional Machine Vision}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Deep Learning}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Feature Extraction & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Manually designed features
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Automatically learned
+
+features
+\end{quote}
+\end{minipage} \\
+Processing Approach & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Predefined rules
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Learning-based approach
+\end{quote}
+\end{minipage} \\
+Defect Complexity & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Suitable for simple defects
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Suitable for complex defects
+\end{quote}
+\end{minipage} \\
+Lighting Variation & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+More sensitive
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Can learn variations from data
+\end{quote}
+\end{minipage} \\
+Product Variation & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+May require rule modification
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Can learn from diverse
+
+training data
+\end{quote}
+\end{minipage} \\
+Training Requirement & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Usually lower
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Requires training images
+\end{quote}
+\end{minipage} \\
+Computational
+
+Requirement & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Generally lower
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Generally higher
+\end{quote}
+\end{minipage} \\
+\end{longtable}
+}
+
+\begin{quote}
+\emph{\textbf{Table 2.1} Comparison of Traditional Machine Vision and
+Deep Learning}
+
+Deep-learning-based inspection can perform several tasks, including:
+
+\textbf{Image classification:} Determines whether a complete product is
+normal or defective. \textbf{Object detection:} Identifies the type and
+location of a defect using bounding boxes. \textbf{Semantic
+segmentation:} Classifies pixels belonging to different regions.
+
+\textbf{Instance segmentation:} Separates individual defective regions.
+
+\protect\phantomsection\label{_bookmark17}{}\textbf{Anomaly detection:}
+Identifies visual patterns that differ from normal products.
+\end{quote}
+
+\paragraph{YOLO-Based Detection}\label{yolo-based-detection}
+
+\begin{quote}
+YOLO (You Only Look Once) is a popular family of real-time
+object-detection models. The main advantage of the YOLO approach is that
+object detection can be performed efficiently using a single integrated
+neural-network architecture.
+
+For industrial defect detection, a YOLO-based model can receive an image
+from an industrial camera and generate information such as defect class,
+bounding-box coordinates, and confidence score. This makes it suitable
+for applications in which the inspection decision must be generated
+quickly.
+
+\protect\phantomsection\label{_bookmark18}{}The general processing
+sequence can be represented as:
+\end{quote}
+
+\paragraph{Proposed Architecture Based on Literature
+Review}\label{proposed-architecture-based-on-literature-review}
+
+\begin{quote}
+Based on the approaches discussed in the literature, an Edge AI-based
+industrial defect-detection architecture can combine image acquisition,
+preprocessing, deep-learning inference, decision-making, production
+control, and optional cloud support.
+
+\includegraphics[width=7.34604in,height=4.90667in]{./media/image2.jpeg}
+
+The architecture begins with \textbf{image acquisition}, where an
+industrial camera captures images of products moving on a production
+line. Suitable illumination and camera positioning are important because
+image quality directly affects the detection performance.
+
+The captured image is then passed to the \textbf{preprocessing stage}.
+Operations such as resizing, noise removal, contrast enhancement, and
+normalization can be performed to prepare the image for the AI model.
+
+In the next stage, a \textbf{deep-learning model such as YOLO} analyzes
+the processed image. The model extracts visual features and identifies
+possible defective regions. The output can include the defect class,
+location, and confidence value.
+
+The detected information is passed to the \textbf{output and decision
+stage}, where the system determines whether the product passes or fails
+inspection. If a defect is detected, the system can generate an alert or
+activate a rejection
+\protect\phantomsection\label{_bookmark19}{}mechanism.
+\end{quote}
+
+\paragraph{Lightweight Neural Networks and Edge
+AI}\label{lightweight-neural-networks-and-edge-ai}
+
+\begin{quote}
+Industrial edge devices generally have fewer computational and memory
+resources than high-end cloud servers. Consequently, directly deploying
+a large deep-learning model may result in high inference time or
+excessive resource consumption.
+
+Lightweight architectures such as MobileNet, MobileNetV2, EfficientNet,
+and ShuffleNet have been developed to reduce computational requirements.
+Techniques such as quantization, pruning, knowledge distillation, and
+model optimization can further reduce model size and inference cost.
+\end{quote}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2125}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3284}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2968}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\protect\phantomsection\label{_bookmark20}{}\textbf{Architecture}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Main Purpose}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Edge AI Suitability}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+MobileNet & Lightweight image processing & Suitable for
+resource-constrained
+
+devices \\
+MobileNetV2 & Improved lightweight architecture & Suitable for efficient
+inference \\
+EfficientNet & Balances accuracy and computational
+
+efficiency & Suitable for edge deployment \\
+ShuffleNet & Reduces computational requirements & Suitable for
+low-resource devices \\
+\end{longtable}
+}
+
+\begin{quote}
+\emph{\textbf{Table 2.2} Comparison of Lightweight Neural Network
+Architectures}
+
+Edge AI combines these efficient models with local computing hardware.
+The main advantages include reduced latency, lower dependence on network
+connectivity, improved control over inspection data, and faster response
+\protect\phantomsection\label{_bookmark21}{}to defective products.
+\end{quote}
+
+\paragraph{Research Gap}\label{research-gap}
+
+\begin{quote}
+The literature indicates that several challenges remain in practical
+industrial defect detection. Small defects can be difficult to identify
+because they occupy only a small portion of an image. Limited defect
+samples can also make model training difficult. Industrial environments
+may experience variations in illumination, product orientation, surface
+appearance, and production conditions.
+
+Another challenge is the computational limitation of edge hardware. A
+model must provide sufficient detection accuracy while also meeting
+real-time processing requirements. Therefore, an important research
+direction is the development of optimized deep-learning models capable
+of performing accurate defect detection with low inference latency.
+\end{quote}
+
+\section{CHAPTER 3}\label{chapter-3}
+
+\subsection{SYSTEM ARCHITECTURE AND CORE
+TECHNOLOGIES}\label{system-architecture-and-core-technologies}
+
+\paragraph{Introduction}\label{introduction-1}
+
+\begin{quote}
+Edge AI-based industrial defect detection combines Artificial
+Intelligence (AI), Computer Vision, Deep Learning, and Edge Computing to
+perform automated quality inspection. The proposed system is designed to
+capture product images, process them, identify defects, and generate a
+quality-control decision in real time.
+
+Traditional inspection methods often depend on manual inspection or
+predefined image-processing rules. These methods may not perform
+consistently when product appearance, lighting, orientation, or defect
+characteristics change. The proposed Edge AI approach uses a trained
+deep-learning model to automatically identify visual patterns associated
+with defects.
+
+The major stages of the proposed system are \textbf{image acquisition,
+image preprocessing, AI-based defect}
+\protect\phantomsection\label{_bookmark24}{}\textbf{detection, decision
+making, and production control}.
+\end{quote}
+
+\paragraph{System Architecture}\label{system-architecture}
+
+\begin{quote}
+The overall system consists of an industrial camera, preprocessing
+module, AI inference module, edge computing device, and
+production-control system. The basic flow is:
+
+\textbf{Industrial Camera} \emph{→} \textbf{Image Preprocessing}
+\emph{→} \textbf{AI Model} \emph{→} \textbf{Defect Detection} \emph{→}
+\textbf{Decision Making} \emph{→}
+\end{quote}
+
+Production Control
+
+\begin{quote}
+The camera captures images of products moving on the production line.
+The images are processed before being supplied to the trained AI model.
+The AI model identifies defective regions and provides information such
+as defect class, location, and confidence score.
+
+.
+\end{quote}
+
+\includegraphics[width=7.26518in,height=2.99208in]{./media/image3.jpeg}
+
+\begin{quote}
+\protect\phantomsection\label{_bookmark25}{}\emph{\textbf{Figure 3.1}
+Overall System Architecture of the Proposed Edge AI-Based Industrial
+Defect Detection System}
+\end{quote}
+
+Image Acquisition
+
+\begin{quote}
+Image acquisition is the first stage of the inspection system. An
+industrial camera captures images of products as they move through the
+manufacturing line. Camera resolution, frame rate, lens selection,
+camera position, and illumination influence the quality of the captured
+images.
+
+Proper lighting is particularly important because shadows, reflections,
+and uneven illumination can affect defect
+\protect\phantomsection\label{_bookmark26}{}detection. Therefore, the
+camera and lighting system should be configured to produce consistent
+images.
+\end{quote}
+
+Image Preprocessing
+
+\begin{quote}
+The captured images are prepared before they are provided to the AI
+model. Preprocessing can include resizing, noise removal, contrast
+enhancement, normalization, and cropping.
+
+The main purpose of preprocessing is to reduce unwanted variations and
+provide consistent input to the trained model. Proper preprocessing can
+also reduce unnecessary computational requirements during inference.
+\end{quote}
+
+\includegraphics[width=7.34138in,height=2.78156in]{./media/image4.jpeg}
+
+\begin{quote}
+\protect\phantomsection\label{_bookmark27}{}\emph{\textbf{Figure 3.2}
+Image Acquisition and Preprocessing Pipeline}
+\end{quote}
+
+AI-Based Defect Detection
+
+\begin{quote}
+After preprocessing, the image is passed to a trained deep-learning
+model. A Convolutional Neural Network (CNN) can automatically learn
+visual features such as edges, textures, shapes, and patterns.
+
+For defect localization, a YOLO-based object-detection model can be
+used. The model can identify multiple
+\protect\phantomsection\label{_bookmark29}{}defects in a single image
+and provide bounding boxes around detected regions.
+\end{quote}
+
+Decision Making
+
+\begin{quote}
+The output of the AI model is evaluated by the decision-making module. A
+confidence threshold can be defined to determine whether a detected
+region should be considered a defect.
+
+The basic decision process is:
+
+\textbf{AI Prediction} \emph{→} \textbf{Confidence Evaluation} \emph{→}
+\textbf{PASS / DEFECT}
+
+If the model detects a defect with sufficient confidence, the product is
+classified as defective. Otherwise, it is
+
+\protect\phantomsection\label{_bookmark30}{}considered acceptable.
+\end{quote}
+
+Production Control
+
+\begin{quote}
+The decision generated by the AI system can be connected to the
+manufacturing process. A defective product may trigger an alarm,
+indicator, or automatic rejection mechanism.
+
+This allows the inspection system to operate as part of an automated
+quality-control process instead of simply
+\protect\phantomsection\label{_bookmark31}{}displaying defect
+information to an operator.
+\end{quote}
+
+\paragraph{Core Technologies}\label{core-technologies}
+
+\begin{quote}
+\protect\phantomsection\label{_bookmark32}{}The proposed system uses
+several technologies that work together to provide real-time inspection.
+\end{quote}
+
+Computer Vision
+
+\begin{quote}
+Computer Vision enables the system to acquire and analyze product
+images. Image-processing techniques are
+\protect\phantomsection\label{_bookmark33}{}used to prepare the captured
+data before AI inference.
+\end{quote}
+
+Deep Learning
+
+\begin{quote}
+Deep Learning enables automatic feature learning from training images.
+Instead of manually defining every
+\protect\phantomsection\label{_bookmark34}{}possible defect
+characteristic, the model learns relevant visual patterns from examples.
+\end{quote}
+
+Convolutional Neural Network
+
+\begin{quote}
+CNNs are widely used for image analysis because they can learn spatial
+features from images. Convolutional
+\protect\phantomsection\label{_bookmark35}{}layers extract important
+patterns, while deeper layers learn more complex representations.
+\end{quote}
+
+YOLO Object Detection
+
+\begin{quote}
+YOLO is suitable for real-time object detection because it can
+simultaneously identify and localize objects or defects. In industrial
+inspection, YOLO can detect defects and draw bounding boxes around their
+locations.
+\end{quote}
+
+\includegraphics[width=7.31445in,height=2.72333in]{./media/image5.jpeg}
+
+\begin{quote}
+\protect\phantomsection\label{_bookmark36}{}\emph{\textbf{Figure 3.3}
+YOLO-Based Real-Time Industrial Defect Detection Architecture}
+
+\protect\phantomsection\label{_bookmark37}{}\textbf{Input Image}
+\emph{→} \textbf{YOLO Model} \emph{→} \textbf{Feature Extraction}
+\emph{→} \textbf{Defect Localization} \emph{→} \textbf{Class +
+Confidence}
+\end{quote}
+
+Edge Computing
+
+\begin{quote}
+Edge computing allows data to be processed near its source. In the
+proposed system, the trained AI model runs on an edge computing device
+positioned near the production line.
+
+The major benefits include: Low inference latency
+
+Reduced network dependency Faster quality decisions
+
+Lower data-transfer requirements
+\protect\phantomsection\label{_bookmark38}{}Local processing of
+inspection images
+\end{quote}
+
+\paragraph{Software and Hardware
+Technologies}\label{software-and-hardware-technologies}
+
+\begin{quote}
+The system can be implemented using Python, OpenCV, PyTorch, YOLO, ONNX,
+and optimized inference frameworks. Hardware may include an industrial
+camera, suitable illumination, edge computing device, and
+production-control interface.
+\end{quote}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2967}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2964}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\protect\phantomsection\label{_bookmark39}{}\textbf{Component}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Purpose}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Industrial Camera
+\end{quote}
+\end{minipage} & Product image acquisition \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+LED/Controlled Lighting
+\end{quote}
+\end{minipage} & Consistent illumination \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Edge Device
+\end{quote}
+\end{minipage} & Local AI inference \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+AI Model
+\end{quote}
+\end{minipage} & Defect detection \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+OpenCV
+\end{quote}
+\end{minipage} & Image processing \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Python
+\end{quote}
+\end{minipage} & System development \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+YOLO
+\end{quote}
+\end{minipage} & Object detection \\
+\end{longtable}
+}
+
+\begin{quote}
+\emph{\textbf{Table 3.1} Components of an Edge AI-Based Industrial
+Defect Detection System}
+\end{quote}
+
+\paragraph{Working Principle}\label{working-principle}
+
+\begin{quote}
+The complete working process begins when the industrial camera captures
+a product image. The image undergoes preprocessing and is then supplied
+to the trained AI model. The model analyzes the image and identifies
+possible defects.
+
+The detection result is evaluated by the decision module. A normal
+product is classified as \textbf{PASS}, while a product containing a
+detected defect is classified as \textbf{DEFECT}. The decision can then
+be communicated to the production-control system.
+
+Inspection results can optionally be stored for quality monitoring and
+future model improvement. Thus, the proposed architecture provides an
+integrated pipeline from image acquisition to automated production
+decision making.
+\end{quote}
+
+\section{CHAPTER 4}\label{chapter-4}
+
+\subsection{CRITICAL CHALLENGES AND DEPLOYMENT
+BOTTLENECKS}\label{critical-challenges-and-deployment-bottlenecks}
+
+\paragraph{Industrial Inspection}\label{industrial-inspection}
+
+\begin{quote}
+Industrial inspection is the process of examining manufactured products
+to identify defects and verify product quality. Traditional inspection
+methods mainly depend on human operators, which can be time-consuming
+and affected by fatigue. AI-based inspection uses cameras and deep
+learning models to automatically analyze product images and identify
+defective regions. In Edge AI systems, this analysis is performed close
+to the \protect\phantomsection\label{_bookmark43}{}production line,
+enabling faster detection and decision-making.
+\end{quote}
+
+\paragraph{Types of Industrial
+Defects}\label{types-of-industrial-defects}
+
+\begin{quote}
+Industrial defects can occur at different stages of manufacturing.
+Common categories include surface defects, assembly defects, dimensional
+defects, missing-component defects, and logical anomalies. Different
+defect types require different inspection methods and visual features. A
+deep learning-based system can be trained using representative samples
+of these defect categories.
+\end{quote}
+
+\includegraphics[width=7.25619in,height=4.085in]{./media/image6.jpeg}
+
+\begin{quote}
+\protect\phantomsection\label{_bookmark44}{}\emph{\textbf{Figure 4.1}
+Types of Industrial Defects in Automated Inspection}
+\end{quote}
+
+\paragraph{Surface Defects}\label{surface-defects}
+
+\begin{quote}
+Surface defects are irregularities present on the external surface of a
+product. Examples include scratches, cracks, dents, stains, rust, holes,
+and discoloration. These defects can affect product appearance,
+strength, and functionality. Camera-based inspection combined with image
+processing and deep learning can identify such
+
+\protect\phantomsection\label{_bookmark46}{}defects automatically.
+\end{quote}
+
+\paragraph{Assembly Defects}\label{assembly-defects}
+
+\begin{quote}
+Assembly defects occur when product components are incorrectly
+positioned, connected, or assembled. Exam-ples include incorrect
+component placement, improper orientation, loose connections, and
+incorrectly fitted parts. Vision-based inspection can compare the
+captured product image with expected assembly conditions and
+\protect\phantomsection\label{_bookmark47}{}identify abnormal
+configurations.
+\end{quote}
+
+\paragraph{Dimensional Defects}\label{dimensional-defects}
+
+\begin{quote}
+Dimensional defects occur when the size, shape, or geometry of a
+manufactured component differs from its required specification. Examples
+include incorrect length, width, diameter, thickness, or shape. Image
+processing and computer vision techniques can be used to estimate
+dimensions and detect deviations from
+\protect\phantomsection\label{_bookmark48}{}acceptable limits.
+\end{quote}
+
+\paragraph{Missing-Component Defects}\label{missing-component-defects}
+
+\begin{quote}
+A missing-component defect occurs when a required part is absent from
+the final product. Such defects are common in electronic assemblies,
+mechanical products, and packaged goods. Object detection models can
+\protect\phantomsection\label{_bookmark49}{}identify expected components
+in an image and determine whether any required component is missing.
+\end{quote}
+
+\paragraph{Logical Anomalies}\label{logical-anomalies}
+
+\begin{quote}
+Logical anomalies refer to situations where the components or features
+of a product are present but arranged incorrectly. For example, a
+component may be installed in the wrong position or an incorrect part
+may be used. \protect\phantomsection\label{_bookmark50}{}These defects
+require the system to understand the expected relationship between
+different product components.
+\end{quote}
+
+\paragraph{Image Acquisition}\label{image-acquisition-1}
+
+\begin{quote}
+Image acquisition is the first stage of an automated defect detection
+system. Industrial cameras capture images of products moving through the
+production line. Camera resolution, position, focus, exposure, and
+shutter speed must be selected according to the inspection requirements.
+Consistent image acquisition provides high-quality
+\protect\phantomsection\label{_bookmark51}{}input for subsequent
+preprocessing and AI-based detection.
+\end{quote}
+
+\paragraph{Illumination}\label{illumination}
+
+\begin{quote}
+Proper illumination is essential for reliable industrial inspection.
+Uneven lighting, shadows, reflections, and insufficient brightness can
+hide defects or create false defect patterns. Controlled LED lighting
+and suitable camera positioning can improve image quality. Consistent
+illumination also helps the trained AI model perform reliably under
+production conditions.
+\end{quote}
+
+\section{CHAPTER 5}\label{chapter-5}
+
+\subsection{PERFORMANCE BENCHMARKING AND CASE
+STUDIES}\label{performance-benchmarking-and-case-studies}
+
+\paragraph{Proposed System}\label{proposed-system}
+
+\begin{quote}
+The proposed system uses Edge AI and computer vision to detect
+industrial defects in real time. A camera captures images of products on
+the production line, and the captured images are processed locally by an
+edge computing device. A trained deep learning model identifies
+defective regions and classifies the product as defective or
+non-defective. Local processing reduces communication delay and allows
+quick quality-control
+\protect\phantomsection\label{_bookmark54}{}decisions.
+\end{quote}
+
+\paragraph{System Objectives}\label{system-objectives}
+
+\begin{quote}
+The main objectives of the proposed system are:
+
+To automatically detect industrial defects using AI.
+
+To perform image processing and inference at the edge. To reduce
+inspection time and human effort.
+
+\protect\phantomsection\label{_bookmark55}{}To support reliable and
+scalable industrial inspection.
+\end{quote}
+
+\paragraph{System Architecture}\label{system-architecture-1}
+
+\begin{quote}
+The proposed architecture consists of an image acquisition unit,
+preprocessing module, AI inference module, decision module, and
+alert/visualization module. The camera captures the product image and
+sends it to the edge device. After preprocessing, the AI model detects
+and classifies defects. The decision module determines the quality
+status, while the visualization module displays the result.
+\end{quote}
+
+\includegraphics[width=7.23828in,height=2.73229in]{./media/image7.jpeg}
+
+\begin{quote}
+\protect\phantomsection\label{_bookmark56}{}\emph{\textbf{Figure 5.1}
+Proposed Edge AI-Based Real-Time Industrial Defect Detection System
+Architecture}
+\end{quote}
+
+\paragraph{Hardware Components}\label{hardware-components}
+
+\begin{quote}
+The major hardware components include an industrial or USB camera,
+controlled lighting system, edge computing device, display unit, and
+optional sensors or production-line controllers. The edge device
+performs image preprocessing and AI inference. Suitable hardware
+selection depends on image resolution, production
+\protect\phantomsection\label{_bookmark58}{}speed, model size, and
+required processing time.
+\end{quote}
+
+\paragraph{Software Components}\label{software-components}
+
+\begin{quote}
+The software system consists of an operating system, programming
+environment, image-processing libraries, deep learning framework,
+trained AI model, and visualization interface. Python can be used for
+system development, while libraries such as OpenCV support image
+processing. A trained YOLO or other lightweight
+\protect\phantomsection\label{_bookmark59}{}object-detection model can
+be used for real-time defect detection.
+\end{quote}
+
+\paragraph{Image Acquisition Module}\label{image-acquisition-module}
+
+\begin{quote}
+The image acquisition module captures images of products using a camera
+installed near the inspection area. Proper camera position, focus,
+exposure, resolution, and lighting are important for obtaining clear
+images.
+
+\protect\phantomsection\label{_bookmark60}{}The captured image is
+transferred directly to the edge device for further processing.
+\end{quote}
+
+\paragraph{Preprocessing Module}\label{preprocessing-module}
+
+\begin{quote}
+The preprocessing module prepares the captured image for AI inference.
+Operations may include resizing, noise reduction, normalization,
+brightness adjustment, and conversion to the required image format.
+
+Preprocessing improves input consistency and helps the AI model identify
+relevant defect features.
+\end{quote}
+
+\includegraphics[width=7.2383in,height=3.07719in]{./media/image8.jpeg}
+
+\begin{quote}
+\protect\phantomsection\label{_bookmark61}{}\emph{\textbf{Figure 5.2}
+Image Acquisition and Preprocessing Pipeline for Edge AI Inspection}
+\end{quote}
+
+\paragraph{AI Inference Module}\label{ai-inference-module}
+
+\begin{quote}
+The AI inference module is the main intelligence component of the
+system. The preprocessed image is provided to the trained deep learning
+model. The model extracts visual features and predicts the location and
+class of defects. The inference process is performed locally on the edge
+device to reduce latency and dependence on
+\protect\phantomsection\label{_bookmark62}{}cloud connectivity.
+\end{quote}
+
+\paragraph{Decision Module}\label{decision-module}
+
+\begin{quote}
+The decision module analyzes the output of the AI model. Based on the
+detected defect class and confidence score, the system determines
+whether the inspected product is acceptable or defective. The result can
+then be \protect\phantomsection\label{_bookmark63}{}sent to a
+production-control system or used to trigger an alert.
+\end{quote}
+
+\paragraph{Alert and Visualization
+Module}\label{alert-and-visualization-module}
+
+\begin{quote}
+The alert and visualization module presents inspection results to the
+operator. It can display the captured image, detected defect location,
+defect class, and confidence value. When a defect is detected, the
+system can generate \protect\phantomsection\label{_bookmark64}{}an
+audio, visual, or digital alert. This allows operators to respond
+quickly to quality issues.
+\end{quote}
+
+\paragraph{Data Flow}\label{data-flow}
+
+\begin{quote}
+The overall data flow begins with product image capture. The image is
+transferred to the preprocessing module and then passed to the AI
+inference model. The model produces defect predictions, which are
+analyzed by the decision module. Finally, the result is displayed and,
+when required, an alert is generated.
+\end{quote}
+
+\includegraphics[width=7.29207in,height=2.91594in]{./media/image9.jpeg}
+
+\begin{quote}
+\protect\phantomsection\label{_bookmark65}{}\emph{\textbf{Figure 5.3}
+Data Flow of the Proposed Edge AI Industrial Defect Detection System}
+\end{quote}
+
+\section{CHAPTER 6}\label{chapter-6}
+
+\subsection{FUTURE TRENDS AND RESEARCH
+DIRECTIONS}\label{future-trends-and-research-directions}
+
+\paragraph{Introduction}\label{introduction-2}
+
+\begin{quote}
+Edge AI is becoming an important technology for real-time industrial
+inspection because it enables artificial intelligence models to process
+data close to the production environment. Future developments in
+hardware, deep learning, computer vision, and industrial automation are
+expected to improve the speed, accuracy, and flexibility of defect
+detection systems. Research is increasingly focused on lightweight
+models, unknown defect
+\protect\phantomsection\label{_bookmark68}{}detection, continuous
+learning, and energy-efficient edge devices.
+\end{quote}
+
+\paragraph{Advanced Edge AI Hardware}\label{advanced-edge-ai-hardware}
+
+\begin{quote}
+Future Edge AI systems are expected to use more powerful and
+energy-efficient processors and AI accelerators. Improvements in GPUs,
+NPUs, TPUs, and dedicated inference processors can provide higher
+computational performance with lower power consumption. This will allow
+complex AI models to operate directly on compact
+\protect\phantomsection\label{_bookmark69}{}industrial devices.
+\end{quote}
+
+\paragraph{Lightweight and Efficient AI
+Models}\label{lightweight-and-efficient-ai-models}
+
+\begin{quote}
+Large deep learning models require considerable computational resources.
+Future research will focus on lightweight neural networks that provide a
+balance between accuracy, memory usage, and inference speed. Techniques
+such as pruning, quantization, knowledge distillation, and efficient
+network architectures can make
+\protect\phantomsection\label{_bookmark70}{}AI models more suitable for
+edge devices.
+\end{quote}
+
+\paragraph{Improved Small-Defect
+Detection}\label{improved-small-defect-detection}
+
+\begin{quote}
+Small defects such as tiny cracks, scratches, holes, and surface
+irregularities are difficult to detect because they occupy only a small
+portion of an image. Future research can focus on high-resolution
+imaging, multi-scale feature extraction, improved object detection
+algorithms, and specialized neural network architectures to
+\protect\phantomsection\label{_bookmark71}{}improve small-defect
+detection.
+\end{quote}
+
+\paragraph{Few-Shot and Zero-Shot Defect
+Detection}\label{few-shot-and-zero-shot-defect-detection}
+
+\begin{quote}
+Industrial datasets may contain only a small number of examples of rare
+defects. Few-shot learning can help AI models recognize defect
+categories using limited labelled samples. Zero-shot approaches can
+further support recognition of categories that were not directly
+included in conventional training datasets. These methods can
+\protect\phantomsection\label{_bookmark72}{}reduce the requirement for
+large labelled industrial datasets.
+\end{quote}
+
+\paragraph{Explainable AI for Industrial
+Inspection}\label{explainable-ai-for-industrial-inspection}
+
+\begin{quote}
+Explainable AI is an important research direction for industrial
+applications. Instead of only providing a defect classification, future
+systems can show the image region or features that influenced the
+decision. This can help
+
+\protect\phantomsection\label{_bookmark73}{}operators understand AI
+predictions, verify inspection results, and identify incorrect
+detections.
+\end{quote}
+
+\paragraph{Federated and Privacy-Preserving
+Learning}\label{federated-and-privacy-preserving-learning}
+
+\begin{quote}
+Industrial organizations may need to protect sensitive production data.
+Federated learning provides a method for improving AI models using data
+from multiple devices without requiring all raw data to be transferred
+to
+
+a central server. Privacy-preserving techniques can further improve the
+security of distributed industrial AI
+\protect\phantomsection\label{_bookmark74}{}systems.
+\end{quote}
+
+\paragraph{Continuous and Adaptive
+Learning}\label{continuous-and-adaptive-learning}
+
+\begin{quote}
+Manufacturing environments can change due to new products, materials,
+machines, and environmental con-ditions. Future Edge AI systems can use
+continuous or adaptive learning to respond to these changes. New
+inspection samples can be collected and used for controlled model
+updates to maintain detection performance
+\protect\phantomsection\label{_bookmark75}{}over time.
+\end{quote}
+
+\paragraph{Multi-Modal Industrial
+Inspection}\label{multi-modal-industrial-inspection}
+
+\begin{quote}
+Future inspection systems may combine data from different sensors,
+including RGB cameras, thermal cameras, depth sensors, and other
+industrial sensors. Combining multiple sources of information can
+provide a more complete representation of a product and may help detect
+defects that are difficult to identify using a single
+\protect\phantomsection\label{_bookmark76}{}image source.
+\end{quote}
+
+\paragraph{Integration with Robotics and Industry
+4.0}\label{integration-with-robotics-and-industry-4.0}
+
+\begin{quote}
+Edge AI can be integrated with industrial robots, programmable logic
+controllers, automated guided vehicles, and other Industry 4.0
+technologies. AI inspection results can be used to control robotic
+sorting, reject defective
+\protect\phantomsection\label{_bookmark77}{}products, or modify
+production processes. This can increase the level of automation in
+manufacturing.
+\end{quote}
+
+\paragraph{Digital Twins and Intelligent
+Manufacturing}\label{digital-twins-and-intelligent-manufacturing}
+
+\begin{quote}
+Digital twin technology provides a virtual representation of a physical
+machine, product, or production process. In future systems, Edge AI
+inspection results can be integrated with digital twins to monitor
+product quality and
+\protect\phantomsection\label{_bookmark78}{}production conditions. This
+can support predictive maintenance and process optimization.
+\end{quote}
+
+\paragraph{Real-Time Edge-to-Cloud
+Collaboration}\label{real-time-edge-to-cloud-collaboration}
+
+\begin{quote}
+Although Edge AI performs time-critical processing locally, cloud
+platforms can still be used for data storage, model training, analytics,
+and centralized monitoring. Future systems may combine edge and cloud
+computing, where real-time inspection is performed at the edge while
+large-scale analysis and model management are performed in the cloud.
+\end{quote}
+
+\section{CHAPTER 7 CONCLUSION}\label{chapter-7-conclusion}
+
+\begin{quote}
+Edge Artificial Intelligence (Edge AI) provides an effective approach
+for real-time industrial defect detection by bringing AI-based image
+processing and decision-making closer to the manufacturing environment.
+The proposed system combines computer vision, deep learning, object
+detection, and edge computing to identify defects in manufactured
+products with reduced processing delay.
+
+Industrial inspection traditionally depends on manual inspection or
+centralized computer systems. Manual inspection can require significant
+human effort and may be affected by fatigue and variations in judgement.
+In contrast, an AI-based inspection system can continuously analyze
+product images and provide consistent detection results. The use of Edge
+AI further reduces the dependency on continuous cloud communication
+because image processing and inference can be performed locally.
+
+The proposed system follows a sequence of image acquisition,
+preprocessing, AI inference, defect classification, decision-making, and
+result visualization. A camera captures the product image, while
+preprocessing techniques improve the quality and consistency of the
+input. A trained deep learning model, such as a YOLO-based object
+detection model, can then identify defective regions and provide their
+class and confidence information. The final decision can be used to
+classify products as acceptable or defective.
+
+The study also examined important technologies used for implementing
+Edge AI systems, including Python, OpenCV, PyTorch, YOLO, ONNX,
+TensorRT, OpenVINO, LiteRT/TFLite, and edge computing platforms. Model
+optimization techniques such as quantization and lightweight network
+architectures are important for reducing computational requirements and
+achieving real-time performance on resource-constrained hardware.
+\end{quote}
+
+\section{REFERENCES}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  A. Krizhevsky, I. Sutskever, and G. E. Hinton, ``ImageNet
+  classification with deep convolutional neural networks,'' in
+  \emph{Advances in Neural Information Processing Systems (NeurIPS)},
+  vol. 25, pp. 1097--1105, 2012.
+\item
+  Y. LeCun, Y. Bengio, and G. Hinton, ``Deep learning,'' \emph{Nature},
+  vol. 521, no. 7553, pp. 436--444, 2015.
+\item
+  J. Redmon, S. Divvala, R. Girshick, and A. Farhadi, ``You only look
+  once: Unified, real-time object detection,'' in \emph{Proc. IEEE Conf.
+  Computer Vision and Pattern Recognition (CVPR)}, 2016, pp. 779--788.
+\item
+  J. Redmon and A. Farhadi, ``YOLO9000: Better, faster, stronger,'' in
+  \emph{Proc. IEEE Conf. Computer Vision and Pattern Recognition
+  (CVPR)}, 2017, pp. 6517--6525.
+\item
+  J. Redmon and A. Farhadi, ``YOLOv3: An incremental improvement,''
+  \emph{arXiv preprint arXiv:1804.02767}, 2018.
+\item
+  A. Bochkovskiy, C.-Y. Wang, and H.-Y. M. Liao, ``YOLOv4: Optimal speed
+  and accuracy of object detection,'' \emph{arXiv preprint
+  arXiv:2004.10934}, 2020.
+\item
+  J. Deng et al., ``ImageNet: A large-scale hierarchical image
+  database,'' in \emph{Proc. IEEE Conf. Computer Vision and Pattern
+  Recognition (CVPR)}, 2009, pp. 248--255.
+\item
+  M. T. Ribeiro, S. Singh, and C. Guestrin, ``Why should I trust you?
+  Explaining the predictions of any classifier,'' in \emph{Proc. ACM
+  SIGKDD International Conference on Knowledge Discovery and Data
+  Mining}, 2016,
+\end{enumerate}
+
+\begin{quote}
+pp. 1135--1144.
+\end{quote}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{8}
+\item
+  T.-Y. Lin et al., ``Microsoft COCO: Common objects in context,'' in
+  \emph{Proc. European Conference on Computer Vision (ECCV)}, 2014, pp.
+  740--755.
+\item
+  M. Abadi et al., ``TensorFlow: A system for large-scale machine
+  learning,'' in \emph{Proc. 12th USENIX Symposium on Operating Systems
+  Design and Implementation (OSDI)}, 2016, pp. 265--283.
+\item
+  A. Paszke et al., ``PyTorch: An imperative style, high-performance
+  deep learning library,'' in \emph{Advances in Neural Information
+  Processing Systems (NeurIPS)}, vol. 32, 2019.
+\item
+  G. Bradski, ``The OpenCV library,'' \emph{Dr. Dobb\textquotesingle s
+  Journal of Software Tools}, 2000.
+\item
+  M. Tan and Q. V. Le, ``EfficientNet: Rethinking model scaling for
+  convolutional neural networks,'' in \emph{Proc. International
+  Conference on Machine Learning (ICML)}, 2019, pp. 6105--6114.
+\end{enumerate}
+
+\section{Appendix A}\label{appendix-a}
+
+\subparagraph{Implementation Code for Post-Hoc Interpretability
+(Grad-CAM)}\label{implementation-code-for-post-hoc-interpretability-grad-cam}
+
+Import Required Libraries
+
+\begin{quote}
+import torch
+
+import torch.nn.functional as F import cv2
+
+import numpy as np
+
+import matplotlib.pyplot as plt
+
+\protect\phantomsection\label{_bookmark81}{}from torchvision import
+models, transforms from PIL import Image
+\end{quote}
+
+Load the Pre-Trained Model
+
+\begin{quote}
+device = torch.device(
+
+"cuda" if torch.cuda.is\_available() else "cpu"
+
+)
+
+model = models.resnet18(weights="DEFAULT")
+\protect\phantomsection\label{_bookmark82}{}model = model.to(device)
+
+model.eval()
+\end{quote}
+
+Image Preprocessing
+
+\begin{quote}
+image\_path = "test\_image.jpg"
+
+image = Image.open(image\_path).convert("RGB") transform =
+transforms.Compose({[}
+
+transforms.Resize((224, 224)), transforms.ToTensor(),
+transforms.Normalize(
+
+mean={[}0.485, 0.456, 0.406{]},
+
+std={[}0.229, 0.224, 0.225{]}
+
+)
+
+{]})
+
+input\_tensor = transform(image)
+\protect\phantomsection\label{_bookmark83}{}input\_tensor =
+input\_tensor.unsqueeze(0) input\_tensor = input\_tensor.to(device)
+\end{quote}
+
+Grad-CAM Implementation
+
+\begin{quote}
+activations = None gradients = None
+
+def forward\_hook(module, input, output): global activations
+
+activations = output
+
+def backward\_hook(module, grad\_input, grad\_output): global gradients
+
+gradients = grad\_output{[}0{]} target\_layer = model.layer4{[}-1{]}
+
+target\_layer.register\_forward\_hook(forward\_hook)
+target\_layer.register\_full\_backward\_hook(backward\_hook)
+
+output = model(input\_tensor)
+
+class\_index = output.argmax(dim=1).item() model.zero\_grad()
+
+score = output{[}0, class\_index{]} score.backward()
+
+weights =
+
+gradients.mean( dim=(2
+
+, 3), keepdim=True
+
+)
+
+cam = (weights * activations).sum(dim=1) cam = F.relu(cam)
+
+cam = cam.squeeze().detach().cpu().numpy()
+
+cam = cv2.resize( cam,
+
+(image.width, image.height)
+
+)
+
+\protect\phantomsection\label{_bookmark84}{}cam = cam - cam.min()
+
+cam = cam / (cam.max() + 1e-8)
+\end{quote}
+
+\subsubsection{APPENDIX B}\label{appendix-b}
+
+\subparagraph{CODE IMPLEMENTATION FOR EDGE AI-BASED INDUSTRIAL DEFECT
+DETECTION}\label{code-implementation-for-edge-ai-based-industrial-defect-detection}
+
+Required Libraries
+
+\begin{quote}
+\protect\phantomsection\label{_bookmark86}{}import cv2
+
+from ultralytics import YOLO
+\end{quote}
+
+Load the Trained YOLO Model
+
+\begin{quote}
+The trained YOLO model is loaded using the Ultralytics framework.
+
+from ultralytics import YOLO
+
+\protect\phantomsection\label{_bookmark87}{}\# Load trained defect
+detection model model = YOLO("best.pt")
+
+Here, best.pt represents the trained model file for industrial defect
+detection.
+\end{quote}
+
+Image-Based Defect Detection
+
+\begin{quote}
+The following code detects defects from a single image.
+
+import cv2
+
+from ultralytics import YOLO \# Load trained model
+
+model = YOLO("best.pt")
+
+\# Read input image
+
+image = cv2.imread("test\_image.jpg")
+
+\# Perform detection results = model(image)
+
+\# Display detection result annotated\_image = results{[}0{]}.plot()
+
+cv2.imshow("Industrial Defect Detection", annotated\_image)
+\protect\phantomsection\label{_bookmark88}{}cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+\end{quote}
+
+Real-Time Camera Detection
+
+\begin{quote}
+The following implementation uses a camera to perform real-time
+industrial defect detection.
+
+import cv2
+
+from ultralytics import YOLO
+
+\# Load trained YOLO model model = YOLO("best.pt")
+
+\# Open camera
+
+camera = cv2.VideoCapture(0) while True:
+
+\# Capture frame
+
+ret, frame = camera.read()
+
+if not ret:
+
+print("Camera error") break
+
+\# Run YOLO inference results = model(frame)
+
+\# Draw detections
+
+output = results{[}0{]}.plot()
+
+\# Display output cv2.imshow(
+
+"Edge AI Industrial Defect Detection", output
+
+)
+
+\# Press Q to stop
+
+if cv2.waitKey(1) \& 0xFF == ord('q'): break
+
+\protect\phantomsection\label{_bookmark89}{}camera.release()
+cv2.destroyAllWindows()
+\end{quote}
+
+\section{APPENDIX C}\label{appendix-c}
+
+\subsubsection{PLAGIARISM AND AI VERIFICATION
+RECORD}\label{plagiarism-and-ai-verification-record}
+
+CERTIFICATE OF PLAGIARISM AND AI CONTENT VERIFICATION
+
+\begin{quote}
+This is to certify that the seminar report entitled \textbf{``Edge AI
+for Real-Time Industrial Defect Detection''} submitted by \textbf{Puja
+Anil Davghat} (Roll No.: \textbf{13144}), Class: \textbf{Third Year
+Computer Engineering}, Academic Year \textbf{2026--2027}, has undergone
+plagiarism and artificial intelligence content verification in
+accordance with the academic integrity guidelines of \textbf{Savitribai
+Phule Pune University} and the \textbf{DYPCOEI Department of Computer
+Engineering}.
+
+The report has been reviewed using appropriate plagiarism and AI-content
+verification tools. The assessment is intended to verify the originality
+of the submitted technical work and compliance with the prescribed
+academic standards.
+\end{quote}
+
+Summary of Integrity Assessment Metrics:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4403}}
+  >{\centering\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4012}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Assessment Category}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\begin{quote}
+\textbf{Prescribed Academic Limits}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Overall Similarity Index (Plagiarism)
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+\begin{quote}
+Permissible limit: \emph{\textless{}} 12\%
+\end{quote}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+AI-Generated Content Ratio
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+\begin{quote}
+Permissible limit: \emph{\textless{}} 10\%
+\end{quote}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Internet \& IEEE Repository Sources
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+\begin{quote}
+Acceptable citation index
+\end{quote}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Academic \& Student Publications
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+\begin{quote}
+Acceptable citation index
+\end{quote}
+\end{minipage} \\
+\end{longtable}
+}
+
+\begin{quote}
+Conclusion of Screening:
+
+\emph{The document satisfies all institutional benchmarks for original
+technical synthesis, proper citation standards, and academic
+authenticity.}
+
+\textbf{Puja Anil Davghat} (Student Signature \& Name) Date: / /2026
+
+\textbf{Prof. Shubhangi Kshirsagar} (Seminar Guide Signature) DYPCOEI,
+Talegaon Varale
+\end{quote}
+
+\protect\includegraphics[width=0.76111in,height=0.98943in]{./media/image10.jpeg}\protect\includegraphics[width=1in,height=0.71667in]{./media/image11.jpeg}Dr.
+D. Y. Patil College of Engineering and Innovation, Varale, Talegaon,
+
+\begin{quote}
+\textbf{Pune,410507.}
+
+(Affiliated to Savitribai Phule Pune University)
+
+I hereby declare that this seminar report titled \textbf{``Edge AI for
+Real-Time Industrial Defect Detection.''} is my own work carried out
+under the guidance of \textbf{Prof. Shubhangi Kshirsagar}, Department of
+Computer Engineering, Dr. D. Y. Patil College of Engineering and
+Innovation (DYPCOEI), Varale, Talegaon, Pune.
+\end{quote}
+
+To the best of my knowledge and belief, I declare that:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  The seminar report does not contain any work previously submitted for
+  another degree.
+\item
+  Percentage of plagiarism: \ul{9\%} (subject to the applicable
+  university norms).
+\item
+  The AI detection result is reported as less than 10\%. Plagiarism and
+  AI detection reports are enclosed for reference.
+\end{enumerate}
+
+\begin{quote}
+\textbf{Davghat Puja Anil} Roll No.: 13144 (Signature of Student)
+DYPCOEI, Varale
+
+\textbf{Prof. Shubhangi Kshirsagar} (Signature of Seminar Guide)
+DYPCOEI, Varale
+
+\includegraphics[width=6.36767in,height=4.21667in]{./media/image12.jpeg}
+\end{quote}
+
+\includegraphics[width=6.47478in,height=3.56417in]{./media/image13.jpeg}
+
+\end{document}
