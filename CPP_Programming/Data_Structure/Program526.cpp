@@ -1,30 +1,32 @@
 #include<iostream>
 using namespace std ;
 
+
+
+#pragma pack(1)
  struct node
 {
  int data;
  struct node *next;
+ struct node *prevf;
 };
 
 typedef struct node NODE;
 typedef struct node* PNODE;
 
-
-#pragma pack(1)
-class SinglyLL
+class DoublyLL
 {
     public:
             PNODE first;
             int iCount;
         
 
-             SinglyLL()
+             DoublyLL()
             {
                 cout<<"Object of SinglyLL gets created Successfully.";
                 first = NULL;
                 iCount = 0;
-            }           //Default contructor
+            }           
 
             void InsertFirst(int iNO)
              {}
@@ -60,7 +62,7 @@ class SinglyLL
 
 int main()
 {
-    SinglyLL obj;
+    DoublyLL obj;
   
     return EXIT_SUCCESS;
 }
