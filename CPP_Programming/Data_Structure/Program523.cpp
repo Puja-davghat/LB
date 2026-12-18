@@ -73,7 +73,48 @@ class SinglyLL
     }
 
             void InsertAtPos(int iNO, int iPos)
-             {}
+             {
+                PNODE temp = NULL;
+                PNODE newn = NULL;
+                int i= 0;
+
+                if((iPos < 1 ) || (iPos > iCount+1))
+                cout<<"Invalid Position\n";
+                return;
+
+                if(iPos == 1)
+                {
+                    InsertFirst(iNO);
+                }
+
+                else if(iPos == iCount+1)
+                {
+
+                    InsertLast(iNO);
+                }
+
+                else
+                {
+            
+                temp = first;
+                newn = new node;
+
+                newn->data = iNO;
+                newn->next =NULL;
+
+
+                for(i=1 ; i<iPos-1; i++)
+                {
+                    temp= temp ->next;
+
+                }
+                 newn->next=temp->next;
+                 temp->next = newn;
+
+                iCount++;
+
+                }
+             }
 
             void DeleteFirst()
              {
@@ -165,11 +206,8 @@ int main()
     obj.InsertFirst(51);
     obj.InsertFirst(21);
     obj.InsertFirst(11);
-
     obj.Display();
-
     iRet = obj.Count();
-
     cout<<"Number of Node Are :"<<iRet<<endl;
 
 
@@ -177,17 +215,13 @@ int main()
     obj.InsertLast(111);
     obj.InsertLast(151);
     obj.Display();
-
      iRet = obj.Count();
-
     cout<<"Number of Node Are :"<<iRet<<endl;
 
+
       obj.DeleteFirst();
-
         obj.Display();
-
      iRet = obj.Count();
-
     cout<<"Number of Node Are :"<<iRet<<endl;
 
 
@@ -197,6 +231,12 @@ int main()
     obj.Display();
     iRet = obj.Count();
     cout<<"Number of Node Are :"<<iRet<<endl;    
+
+
+    obj.InsertAtPos(105,5);
+    obj.Display();
+    iRet = obj.Count();
+    cout<<"Number of Node Are :"<<iRet<<endl; 
 
     return 0;
 }
