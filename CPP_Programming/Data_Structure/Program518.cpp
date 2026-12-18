@@ -20,7 +20,11 @@ class SinglyLL
         
 
              SinglyLL()
-            {}           //Default contructor
+            {
+                cout<<"Object of SinglyLL gets created Successfully.";
+                first = NULL;
+                iCount = 0;
+            }           //Default contructor
 
             void InsertFirst(int iNO)
              {}
