@@ -10,15 +10,27 @@ class node
         this.next = null;
     }
 }
+class SinglyLL
+{
+    public node first;
+    public int iCount;
+
+public SinglyLL()
+{
+    System.out.println("Object created successfully ");
+    this.first = null;
+    this.iCount = 0;
+
+}
+
+}
 
 class Program561
 {
     public static void main(String[] args)
     {
 
-        node obj = new node(11);
-        
-        System.out.println(obj.data);
+       SinglyLL obj = new SinglyLL();
       
     }
 
