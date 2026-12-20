@@ -62,17 +62,47 @@ void InsertLast(PPNODE first, PPNODE last, int iNo)
 
 void DeleteFirst(PPNODE first, PPNODE last)
 {
-    PNODE temp = NULL;
-
-    if((first == NULL) && (last == NULL))
+    
+    if((*first == NULL) && (*last == NULL))
     {
-        
+        return;
     }
+     else if((*first == *last ))
+     {
+        free(*first);
+        *first = NULL;
+        *last = NULL;
+     }
+     else
+     {
+       *first = (*first)->next;
+       free ((*first)->prev);
+
+       (*last)->next =*first;
+       (*first)->prev = *last;
+     }
+
+
 
 }
 
 void DeleteLast(PPNODE first, PPNODE last)
-{}
+{
+    if((*first == NULL) && (*last == NULL))
+    {
+        return;
+    }
+     else if((*first == *last ))
+     {
+        free(*first);
+        *first = NULL;
+        *last = NULL;
+     }
+     else
+     {
+
+     }
+}
 
 
 void Display(PNODE first, PNODE last)
@@ -218,6 +248,13 @@ InsertAtPos(&head, &tail, 105, 5);
 Display(head,tail);
 iRet = Count(head,tail);
 printf("Number of Node are:%d\n",iRet);
+
+
+DeleteFirst(&head, &tail);
+Display(head,tail);
+iRet = Count(head,tail);
+printf("Number of Node are:%d\n",iRet);
+
 
 
     return EXIT_SUCCESS;
