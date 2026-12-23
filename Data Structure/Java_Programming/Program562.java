@@ -21,11 +21,38 @@ public SinglyLL()
     this.first = null;
     this.iCount = 0;
 
-}
 
 }
+public void InsertFirst(int iNo)
+{}
 
-class Program561
+public void InsertLast(int iNo)
+{}
+
+public void InsertAtPos(int iNo, int iPos)
+{}
+
+public void DeleteFirst()
+{}
+
+public void DeleteLast()
+{}
+
+
+public void DeleteAtPos(int iPos)
+{}
+
+
+public void Display()
+{}
+
+public int Count()
+{
+    return this.iCount;
+}
+}
+
+class Program562
 {
     public static void main(String[] args)
     {

@@ -7,7 +7,6 @@ struct node
     int data;               
     struct node *next;      
 };                          
-
 int main()
 {
     struct node obj1, obj2, obj3;
