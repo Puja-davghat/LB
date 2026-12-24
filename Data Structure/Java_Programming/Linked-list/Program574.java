@@ -58,20 +58,21 @@ class DoublyCLL
 
   if((first == null) && (last == null))
   { 
+    first = newn;
     last = newn;
   }
   else
     {
- last.next= newn;
- newn.prev =last;
+      last.next= newn;
+      newn.prev =last;
 
     }
 
-  last.next = first;
-  first.prev = last;
+      last.next = first;
+      first.prev = last;
 
-    iCount++;
- }
+      iCount++;
+   }
 
 
  
