@@ -31,7 +31,16 @@ Stack :: Stack()
 //InsertFirst
 void Stack :: Push(int iNo)
 {
-    
+      struct node  *newn = NULL;
+      newn = new node ;  
+
+    newn->data = iNo;
+    newn->next = NULL;
+
+    newn-> next = first;
+    first = newn;
+     
+    iCount++;
 }
 
 
@@ -41,7 +50,21 @@ int Stack :: pop()
     return 0;
 }
 void Stack :: Display()
-{}
+{ 
+    struct node *temp = NULL;
+
+    temp = first;
+
+    
+     while(first != NULL)
+     {
+       cout<<temp->data<<"\n";
+       temp = temp->next;
+
+       
+     }
+
+}
 int Stack :: Count()
 {
     return 0;
@@ -50,12 +73,21 @@ int Stack :: Count()
 
 int main()
 {
-
+    int iRet = 0;
     Stack obj ;
+
+    obj.Push(11);
+    obj.Push(21);
+    obj.Push(51);
+    obj.Push(111);
+    obj.Push(121);
+
+    obj.Display();
     
+    iRet = obj.Count();
+    cout<<"Number of Elements: "<<iRet<<"\n";
 
 
-
-return EXIT_SUCCESS;
+ return EXIT_SUCCESS;
 }
 
