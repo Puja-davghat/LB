@@ -24,9 +24,26 @@ void push(struct node **first ,int iNo)    //InsertFisrt
     
 }
 
-int pop(struct node **first )    //Deletefiest
+int pop(struct node **first )    //Deletefirst
 {
-    return 0;
+    int iRet = 0;
+    struct node *temp = NULL;
+
+    if(*first == NULL)     //stack is empty
+    {
+        printf("Stack is Empty\n");
+        return -1;
+    }
+    else    
+    {
+       iRet = (*first)->data;
+       temp = *first;
+       *first = (*first)->next;
+
+       free(temp);
+
+       return iRet;
+    }   
 }
 
 void Display(struct node *first )
