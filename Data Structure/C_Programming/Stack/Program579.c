@@ -1,5 +1,4 @@
 //stack
-//stack
 #include<stdio.h>
 #include<stdlib.h>
 
@@ -20,7 +19,7 @@ void push(struct node **first ,int iNo)    //InsertFisrt
     newn->data=iNo;
 
     newn->next = *first;
-    *first =newn;
+    *first = newn;
     
 }
 
@@ -47,12 +46,32 @@ int pop(struct node **first )    //Deletefirst
 }
 
 void Display(struct node *first )
-{}
+{
+    printf("Elements of Stack are :\n");
+
+    while (first != NULL)
+    {
+        printf("| %d |\n",first->data);
+        first = first->next;    
+
+    }
+
+    printf("\n");  
+}
+
  
 
 int Count(struct node *first )
-{
-    return 0;
+{ 
+    int iCount = 0;
+    
+    while (first != NULL)
+    {
+        iCount++;
+        first = first->next;    
+
+    }
+    return iCount;
 }
 
 
@@ -61,18 +80,29 @@ int main()
 {
     int iRet = 0;
 
-   struct node *head;
+   struct node *head = NULL;
 
     push(&head, 11);
     push(&head, 21);
     push(&head, 51);
     push(&head, 101);
+    push(&head, 111);
+    push(&head, 151);
+
+    Display(head);
 
     iRet = pop(&head);
     printf("Poped element is :%d\n",iRet);
 
     iRet = pop(&head);
     printf("Poped element is :%d\n",iRet);
+
+
+    Display(head);
+
+    iRet = Count(head);
+    printf("Number of elements in the stack :%d\n ",iRet);
+
 
 
     return  EXIT_SUCCESS;
