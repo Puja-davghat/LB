@@ -77,8 +77,7 @@ void Stack :: Display()
      {
        cout<<temp->data<<"\n";
        temp = temp->next;
-
-       
+   
      }
 
 }
@@ -106,7 +105,7 @@ int main()
 
     iRet = obj.pop();
     cout<<"Removed element :"<<iRet<<"\n";
-    
+
     obj.Display();
     iRet = obj.Count();
 
