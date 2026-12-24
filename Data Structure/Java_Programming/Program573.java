@@ -124,7 +124,7 @@ public void DeleteLast()
    }
    else
    {
-      first = first.next;
+     last = last.prev;
 
       last. next = first;
       first.prev = last;
@@ -183,18 +183,31 @@ public class Program573
    obj.InsertFirst(51);
    obj.InsertFirst(21);
    obj.InsertFirst(11);
+   
 
 
 
-   obj.InsertLast(121);
-
+  obj.InsertLast(121);
   obj.InsertLast(151);
   obj.InsertLast(111);
 
   obj.Display();
-
   iRet = obj.Count();
   System.out.println("Number of elements are :"+iRet);
+
+
+  obj.DeleteFirst();
+  obj.Display();
+  iRet = obj.Count();
+  System.out.println("Number of elements are :"+iRet);
+
+
+  obj.DeleteLast();
+  obj.Display();
+  iRet = obj.Count();
+  System.out.println("Number of elements are :"+iRet);
+
+
  }
     
 }
