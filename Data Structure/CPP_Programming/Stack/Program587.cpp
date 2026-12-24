@@ -1,26 +1,31 @@
+//generic code 
+
 #include<iostream>
 using namespace std;
 
+template<class T>
 struct node 
 {
-  int data;
+   T data;
   struct node *next;
 
 };
 
+template<class T>
 class Stack
 {
     public:
-        struct node *first ;
+        struct node *first ;       //Error
         int iCount;
 
-        Stack();              // declare the  Function in class 
+        Stack();              
         void Push(int iNo);
         int pop();
         void Display();
         int Count();
 };
 
+template<class T>
 Stack :: Stack()
 { 
     cout<<"Stack Obkect gets Created Successfully.\n";
@@ -29,6 +34,7 @@ Stack :: Stack()
 }
 
 //InsertFirst
+template<class T>
 void Stack :: Push(int iNo)
 {
       struct node  *newn = NULL;
@@ -45,6 +51,7 @@ void Stack :: Push(int iNo)
 
 
 //DeleteFirst
+template<class T>
 int Stack :: pop()
 {
     int iRet = 0;
@@ -66,6 +73,8 @@ int Stack :: pop()
          iCount--;
     }   
 }
+
+template<class T>
 void Stack :: Display()
 { 
     struct node *temp = NULL;
@@ -81,6 +90,8 @@ void Stack :: Display()
      }
 
 }
+
+template<class T>
 int Stack :: Count()
 {
     return 0;
