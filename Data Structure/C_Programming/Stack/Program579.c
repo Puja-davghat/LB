@@ -48,7 +48,7 @@ int pop(struct node **first )    //Deletefirst
 void Display(struct node *first )
 {
     printf("Elements of Stack are :\n");
-
+    
     while (first != NULL)
     {
         printf("| %d |\n",first->data);
