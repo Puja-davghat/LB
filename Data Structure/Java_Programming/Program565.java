@@ -28,15 +28,15 @@ public void InsertFirst(int iNo)
     
         node newn = null;
 
-        newn = newn node(iNo);
+        newn = new node(iNo);
 
-        if(first = null)
+        if(first == null)
         {
             first = newn;
         }
         else
         {
-            new.next= first;
+            newn.next= first;
             first= newn;
         }
         iCount++;
@@ -49,7 +49,7 @@ public void InsertLast(int iNo)
 
         newn = new node(iNo);
 
-        if(first = null)
+        if(first == null)
         {
             first = newn;
         }
@@ -68,7 +68,22 @@ public void InsertLast(int iNo)
 }
 
 public void InsertAtPos(int iNo, int iPos)
-{}
+{
+  node newn = null;
+  node iPos = null;
+  node iCount = null;
+  
+  newn = new node(iNo);
+    if((iPos < 1 ) || (iPos > iCount+1))
+        {
+          System.out.println("Invalid Position");
+                return;
+        }
+  if(iPos == null)
+  {
+    InsertFirst(iNo);
+  }
+}
 
 public void DeleteFirst()
 {}
