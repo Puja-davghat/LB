@@ -59,14 +59,17 @@ public void DeleteLast()
 
 
  public int Count()
- {}
+ {
+
+   return  iCount;
+ }
 
 
 
 
 }
 
-public class Program569
+public class Program570
 {
  public static void main(String arg[])
  {
