@@ -47,7 +47,24 @@ void Stack :: Push(int iNo)
 //DeleteFirst
 int Stack :: pop()
 {
-    return 0;
+    int iRet = 0;
+    struct node *temp = NULL;
+
+    if(first == NULL)
+    {
+        cout<<"Stack is Empty";
+        return -1;
+    }
+    else
+    {
+         iRet = first->data;
+
+         temp = first;
+         first = first-> next;
+         delete temp;
+
+         iCount--;
+    }   
 }
 void Stack :: Display()
 { 
@@ -82,10 +99,16 @@ int main()
     obj.Push(111);
     obj.Push(121);
 
-    obj.Display();
-    
+    obj.Display(); 
     iRet = obj.Count();
+
     cout<<"Number of Elements: "<<iRet<<"\n";
+
+    iRet = obj.pop();
+    cout<<"Removed element :"<<iRet<<"\n";
+    
+    obj.Display();
+    iRet = obj.Count();
 
 
  return EXIT_SUCCESS;
