@@ -71,6 +71,38 @@ void Insert(PPNODE first , int iNo)
     }
 }
 
+void Inorder(PNODE first)
+{
+    if(first != NULL)
+    {
+        Inorder(first->lchild);
+        printf("%d\n",first->data);
+        Inorder(first->rchild);
+    }
+
+}
+void Preorder(PNODE first)
+{
+    if(first != NULL)
+    {
+        printf("%d\n",first->data);
+        Preorder(first->lchild);
+        Preorder(first->rchild);
+    }
+
+}
+
+void Postorder(PNODE first)
+{
+    if(first != NULL)
+    {
+        Postorder(first->lchild);
+        Postorder(first->rchild);
+        printf("%d\n",first->data);
+    }
+
+}
+
 
 
 int main()
@@ -81,7 +113,16 @@ int main()
     Insert(&head,21);
     Insert(&head,11);
     Insert(&head,51);
-    
+
+    printf("\nInorder Display \n");
+    Inorder(head);
+
+    printf("\nPreorder Display \n");
+    Preorder(head);
+
+    printf("\nPostorder Display \n");
+    Postorder(head);
+
 
 
     return EXIT_SUCCESS;
