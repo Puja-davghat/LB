@@ -26,7 +26,7 @@ class Stack
 };
 
 template<class T>
-Stack :: Stack()
+Stack<T> :: Stack()
 { 
     cout<<"Stack Obkect gets Created Successfully.\n";
     first = NULL;
@@ -35,7 +35,7 @@ Stack :: Stack()
 
 //InsertFirst
 template<class T>
-void Stack :: Push(T iNo)
+void Stack<T> :: Push(T iNo)
 {
       struct node  *newn = NULL;
       newn = new node ;  
@@ -52,7 +52,7 @@ void Stack :: Push(T iNo)
 
 //DeleteFirst
 template<class T>
-T Stack :: pop()
+T Stack<T> :: pop()
 {
     int iRet = 0;
     struct node *temp = NULL;
@@ -76,7 +76,7 @@ T Stack :: pop()
 }
 
 template<class T>
-void Stack :: Display()
+void Stack<T> :: Display()
 { 
     struct node *temp = NULL;
 
@@ -93,7 +93,7 @@ void Stack :: Display()
 }
 
 template<class T>
-int Stack :: Count()
+int Stack<T> :: Count()
 {
     return 0;
 }
@@ -102,9 +102,9 @@ int Stack :: Count()
 int main()
 {
     int iRet = 0;
-    Stack obj ;
+    Stack<int> obj ;
 
-    /*obj.Push(11);
+   /* obj.Push(11);
     obj.Push(21);
     obj.Push(51);
     obj.Push(111);
@@ -120,7 +120,7 @@ int main()
 
     obj.Display();
     iRet = obj.Count();
-
+*/
 
  return EXIT_SUCCESS;
 }
