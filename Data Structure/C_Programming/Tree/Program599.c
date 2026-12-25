@@ -1,5 +1,4 @@
 //Insert function logic
-
 #include<stdio.h>
 #include<stdlib.h>
 
@@ -17,7 +16,59 @@ typedef struct node **PPNODE;
 
 void Insert(PPNODE first , int iNo)
 {
-    
+    PNODE newn = NULL;
+    PNODE temp =NULL;
+
+    newn =(PNODE)malloc(sizeof(NODE));
+
+    newn->data = iNo;
+    newn->lchild = NULL;
+    newn->rchild = NULL;
+
+  if( *first == NULL)     //Tree is empty
+    {
+        *first = newn;
+    }
+    else    //tree coantain at least one node
+    {
+        temp = *first;
+
+        while(1)
+        {
+            if(iNo == temp->data)    //duplicate data
+            {
+                printf("Unable to insert : Duplicate element\n");
+                free(newn);
+                break;
+                
+            }
+            else if(iNo < temp->data)// data is smaller than node
+            {
+                if(temp->lchild == NULL)
+                {
+                    temp->lchild = newn;
+                    break;
+                }
+
+                temp = temp->lchild;
+
+            }
+            else if (iNo > temp->data)    //data is biger than node
+            {
+               
+                if(temp->rchild == NULL)
+                {
+                    temp->rchild = newn;
+                    break;
+                }
+
+                temp = temp->rchild;
+            }
+            
+
+        }
+
+    }
 }
 
 
@@ -35,3 +86,4 @@ int main()
 
     return EXIT_SUCCESS;
 }
+
