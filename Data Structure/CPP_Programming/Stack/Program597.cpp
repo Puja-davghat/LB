@@ -89,6 +89,33 @@ int Stack<T> :: Count()
 
 int main()
 {
+    Stack<char> *cobj =  new Stack<char>();
+    Stack<double> *dobj =  new Stack<double>();
+
+    cobj->Push('A');
+    cobj->Push('B');
+    cobj->Push('C');
+    cobj->Push('D');
+
+    cobj->Display();
+    
+    dobj->Push(11.90);
+    dobj->Push(21.90);
+    dobj->Push(51.90);
+    dobj->Push(101.90);
+
+    dobj->Display();
    
+    cout<<"Removed elements : "<<cobj->pop()<<"\n";
+    cout<<"Removed elements : "<<dobj->pop()<<"\n";
+
+    cout<<"Number of Elements : "<<cobj->Count()<<"\n";
+     cout<<"Number of Elements : "<<dobj->Count()<<"\n";
+
+     delete cobj;
+     delete dobj;
+    
+
+
     return EXIT_SUCCESS;
 }

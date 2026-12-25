@@ -31,7 +31,7 @@ Stack :: Stack()
 //InsertFirst
 void Stack :: Push(int iNo)
 {
-    
+
       struct node  *newn = NULL;
       newn = new node ;  
 
@@ -65,6 +65,7 @@ int Stack :: pop()
          delete temp;
 
          iCount--;
+         return iRet; 
     }   
 }
 void Stack :: Display()

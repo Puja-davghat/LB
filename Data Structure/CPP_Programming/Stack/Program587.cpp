@@ -71,6 +71,7 @@ int Stack :: pop()
          delete temp;
 
          iCount--;
+         return iRet;
     }   
 }
 

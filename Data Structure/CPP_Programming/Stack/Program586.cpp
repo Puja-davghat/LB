@@ -80,6 +80,7 @@ int Queue :: Dequeue()
          delete temp;
 
          iCount--;
+         return iRet; 
     }   
 }
 void Queue :: Display()
