@@ -1,6 +1,6 @@
 
 import java.io.*;
-class Program636
+class Program63
 {
     public static void main(String A[] ) //throws Exception 
     {
@@ -12,6 +12,10 @@ class Program636
         catch(IOException iobj) //specific catch
         {
             System.out.println("Exception Occured : "+iobj);
+        }
+        catch(Exception eobj)  // Generic catch
+        {
+             System.out.println("Exception Occured : "+eobj);
         }
     }
 }
