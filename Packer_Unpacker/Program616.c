@@ -6,7 +6,7 @@
 int main()
 {
    int fd = 0;
-   char Arr[] = "Jay Mata Di..."
+   char Arr[] = "Jay Mata Di...";
    fd = open("LB.txt",O_RDWR);
 
    if(fd == -1 )
@@ -19,7 +19,7 @@ int main()
    {
     printf("File gets Successfully opend with fd :%d\n",fd);
 
-    write(fd,Arr,13);
+    write(fd,Arr,14);
 
     close(fd);
 
