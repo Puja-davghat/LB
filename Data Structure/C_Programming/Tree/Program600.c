@@ -1,4 +1,4 @@
-//Insert function logic
+//Display IN,pre post order function logic
 #include<stdio.h>
 #include<stdlib.h>
 
