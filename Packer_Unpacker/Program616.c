@@ -7,7 +7,7 @@ int main()
 {
    int fd = 0;
    char Arr[] = "Jay Mata Di...";
-   fd = open("LB.txt",O_RDWR);
+   fd = open("LB.txt",O_RDWR);    //read write  
 
    if(fd == -1 )
    {

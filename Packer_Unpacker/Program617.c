@@ -6,8 +6,8 @@
 int main()
 {
    int fd = 0;
-   char Arr[] = "Jay Mata Di...";
-   fd = open("LB.txt",O_RDWR);
+   char Arr[] = "Jay Ganesh...";
+   fd = open("LB.txt",O_RDWR | O_APPEND); // write and using append
 
    if(fd == -1 )
    {
@@ -19,7 +19,7 @@ int main()
    {
     printf("File gets Successfully opend with fd :%d\n",fd);
 
-    write(fd,Arr,14);
+    write(fd,Arr,13);
 
     close(fd);
 
