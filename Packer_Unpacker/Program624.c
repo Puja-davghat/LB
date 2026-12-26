@@ -21,7 +21,10 @@ int main()
    {
     printf("File gets Successfully opend with fd :%d\n",fd);
 
-    lseek(fd,10,SEEK_SET);  //shift the offset 
+    lseek(fd,10,SEEK_SET);  //shift the offset  and random aceess file 
+    //SEEK_SET -> start
+    //SEEK_END  -> reverse enpasun read
+    //SEEK_CUR -> current 
 
     iRet =  read(fd,Arr,10);
 
@@ -39,3 +42,14 @@ int main()
 
     return EXIT_SUCCESS;
 }
+
+
+
+//file IO
+// open
+//cret
+// read
+//write
+//lseek
+//unlink
+//close
