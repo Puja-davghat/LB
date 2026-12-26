@@ -7,3 +7,6 @@ int main()
 
     return 0;
 }
+
+// printf internally call write
+// scanf internally call read
