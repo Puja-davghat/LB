@@ -5,6 +5,7 @@ class Program633
     {
         File fobj = new File("PPA.txt"); // file is not created this line crete obj  
          
+        //checked Expection-IOExeption
         fobj.createNewFile();    //file get creted
     }
 }
