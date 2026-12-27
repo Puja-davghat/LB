@@ -1,13 +1,12 @@
 
-class Program6652
+class Program6653
 {
        public static void main(String A[])
     {
         String str = "Marvellous";
-       for(int i =0;i< str.length();i++)
-       {
-        System.out.println(str.charAt(i));
-       }
+       
+        System.out.println(str.length());
+       
       
     }
 }
