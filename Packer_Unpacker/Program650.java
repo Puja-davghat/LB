@@ -8,7 +8,7 @@ class Program6650
 
          for(int i =0; i < Arr.length;i++)
          {
-            System.out.println(Arr.length);
+            System.out.println(Arr[i]);
          }
 
 

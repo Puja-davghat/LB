@@ -1,0 +1,42 @@
+//packing.txt java file
+import java.io.*;
+import java.util.*;
+class Program684
+{
+       public static void main(String A[]) throws Exception
+    {
+        String FloderName = "Demo";
+        String Header = " ";
+
+        File fobj = new File(FloderName);
+
+        if(fobj.exists() && fobj.isDirectory())
+        {
+            System.out.println("Folder is Present.");
+
+            File fArr[] = fobj.listFiles();
+
+            System.out.println("Number of file in the folder are  : "+fArr.length);
+
+            for(int i = 0; i < fArr.length; i++)
+            {
+                Header = Header + fArr[i].getName();
+                Header = Header + " ";
+                Header = Header + fArr[i].length();
+
+                System.out.println(Header);
+                Header = "";
+                
+
+            }
+
+        }
+        else
+        {
+         System.out.println("there is no such Folder is Present.");   
+        }
+
+
+        
+    }
+}
