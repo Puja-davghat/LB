@@ -1,7 +1,7 @@
 //packing.txt java file
 import java.io.*;
 import java.util.*;
-class Program686
+class Program687
 {
        public static void main(String A[]) throws Exception
     {
